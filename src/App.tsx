@@ -1,5 +1,6 @@
 import { Nav } from './components/Nav'
 import { useLanguage } from './i18n/context'
+import { Mixer3D } from './mixer/Mixer3D'
 import { About } from './sections/About'
 import { Contact } from './sections/Contact'
 import { Education } from './sections/Education'
@@ -23,6 +24,7 @@ export default function App() {
         <Education />
         <Contact />
       </main>
+      <Mixer3D />
     </>
   )
 }

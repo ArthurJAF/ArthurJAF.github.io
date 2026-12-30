@@ -1,6 +1,7 @@
 import { useLanguage } from '../i18n/context'
 import { Desk } from '../mixer/Desk'
 import { MixerDisplay } from '../mixer/MixerDisplay'
+import { MixerStage } from '../mixer/MixerStage'
 
 export function Skills() {
   const { t } = useLanguage()
@@ -9,9 +10,9 @@ export function Skills() {
       <h2 id="competencias-titulo">{t.skills.heading}</h2>
       <p className="skills-hint">{t.skills.hint}</p>
       <MixerDisplay />
-      <div className="skills-desk">
+      <MixerStage place="skills">
         <Desk interactive />
-      </div>
+      </MixerStage>
       <p className="spoken">
         <strong>{t.skills.languagesLabel}</strong> {t.skills.languages.join(', ')}
       </p>

@@ -6,7 +6,11 @@
   --u: 1cqw;
   --cap: calc(4.2 * var(--u));
   --travel: calc(22 * var(--u));
+  position: relative;
+  z-index: 1;
   container-type: inline-size;
+  transform: rotateX(calc(var(--tilt, 0deg) + var(--sway-x, 0deg))) rotateY(var(--sway-y, 0deg));
+  transform-origin: 50% 0;
   color: #dfe6dd;
 }
 
@@ -120,6 +124,50 @@
   box-shadow: 0 calc(0.6 * var(--u)) calc(0.8 * var(--u)) rgb(0 0 0 / 0.5);
 }
 
+/*
+ * Cena 3D. O canvas fica atrás do HTML, que mantém os textos e os controles.
+ * Quando a cena está pronta, as partes desenhadas em CSS somem.
+ */
+.mixer-stage {
+  position: relative;
+}
+
+.mixer-3d {
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.hero-desk .mixer-3d {
+  inset: -2rem calc(var(--gutter) * -1) 0;
+}
+
+.skills-desk .mixer-3d {
+  inset: -3rem calc(var(--gutter) * -1) -9rem;
+}
+
+.desk-strips,
+.strip,
+.tape {
+  transition:
+    background-color 0.4s,
+    box-shadow 0.4s;
+}
+
+.fader-cap,
+.knob {
+  transition: opacity 0.4s;
+}
+
+[data-scene='on'] :is(.desk-strips, .strip, .tape, .led, .fader-slot, .fader) {
+  background: transparent;
+  box-shadow: none;
+}
+
+[data-scene='on'] :is(.fader-cap, .knob) {
+  opacity: 0;
+}
+
 /* Canal ligado */
 .led,
 .strip-list,
@@ -129,7 +177,7 @@
     color 0.2s;
 }
 
-.strip[data-on] .led {
+.mixer-stage:not([data-scene]) .strip[data-on] .led {
   background: #74e592;
   box-shadow: 0 calc(0.1 * var(--u)) calc(1.2 * var(--u)) rgb(116 229 146 / 0.7);
 }
@@ -138,7 +186,7 @@
   color: #8df0a7;
 }
 
-.strip[data-on] .fader-slot {
+.mixer-stage:not([data-scene]) .strip[data-on] .fader-slot {
   background: #3fa365;
 }
 
@@ -305,6 +353,15 @@
 
 /* Toque e telas menores: cada canal vira uma faixa com fader horizontal, que não disputa com a rolagem. */
 @media (min-width: 1000px) and (pointer: fine) {
+  .skills-desk {
+    perspective: 210vw;
+    perspective-origin: 50% 0;
+  }
+
+  .skills-desk .desk {
+    --tilt: 14deg;
+  }
+
   .skills-desk input {
     writing-mode: vertical-lr;
     direction: rtl;

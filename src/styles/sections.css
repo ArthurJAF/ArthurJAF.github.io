@@ -52,8 +52,7 @@
 }
 
 .hero-desk .desk {
-  transform: rotateX(34deg);
-  transform-origin: 50% 0;
+  --tilt: 34deg;
 }
 
 /* Curso menor e apoio longo: os faders em repouso ficam à vista, acima do menu. */
