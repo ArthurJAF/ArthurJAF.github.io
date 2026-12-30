@@ -1,36 +1,34 @@
-import { useEffect, useRef } from 'react'
-import { Aquarium } from '../aquarium/Aquarium'
 import { CopyEmail } from '../components/CopyEmail'
-import { LINKS } from '../content/shared'
 import { useLanguage } from '../i18n/context'
+import { EmailSticker, NetworkStickers } from '../stickers/Sticker'
+import { useStickers } from '../stickers/useStickers'
 
+/** O que tem data-solid nunca fica coberto por um adesivo. */
 export function Contact() {
   const { t } = useLanguage()
-  const section = useRef<HTMLElement>(null)
+  const { section, moved, tidy } = useStickers()
 
-  // Fora da tela, água, bolhas e links param.
-  useEffect(() => {
-    const observer = new IntersectionObserver(([entry]) => entry.target.toggleAttribute('data-moving', entry.isIntersecting))
-    observer.observe(section.current!)
-    return () => observer.disconnect()
-  }, [])
+  const tidyUp = () => {
+    // O botão some: o foco vai para o adesivo ao lado, em vez de se perder.
+    section.current?.querySelector<HTMLElement>('.stickers li:last-child a')?.focus({ preventScroll: true })
+    tidy()
+  }
 
   return (
     <section ref={section} id="contato" className="contact" aria-labelledby="contato-titulo">
-      <Aquarium />
-      <h2 id="contato-titulo">{t.contact.heading}</h2>
-      <p className="contact-text">{t.contact.text}</p>
+      <div className="sticker-area" />
+      <h2 id="contato-titulo" data-solid>
+        {t.contact.heading}
+      </h2>
+      <p className="contact-text" data-solid>
+        {t.contact.text}
+      </p>
+      <EmailSticker />
       <CopyEmail />
-      <ul className="contact-links">
-        {LINKS.map(({ name, url }) => (
-          <li key={name} className="float">
-            <a href={url} target="_blank" rel="noreferrer">
-              {name}
-              <span className="sr-only"> ({t.contact.newTab})</span>
-            </a>
-          </li>
-        ))}
-      </ul>
+      <NetworkStickers />
+      <button type="button" className="button button-quiet tidy" data-solid data-shown={moved || undefined} onClick={tidyUp}>
+        {t.contact.tidy}
+      </button>
     </section>
   )
 }

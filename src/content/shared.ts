@@ -1,13 +1,13 @@
-import type { GroupId, SectionId } from './types'
+import type { GroupId, NetworkName, SectionId } from './types'
 
 export const NAME = ['Arthur', 'Jardim'] as const
 export const EMAIL = 'arthurjaf@gmail.com'
 
-export const LINKS = [
+export const LINKS: readonly { name: NetworkName; url: string }[] = [
   { name: 'LinkedIn', url: 'https://www.linkedin.com/in/arthur-jaf' },
   { name: 'GitHub', url: 'https://github.com/ArthurJAF' },
   { name: 'Instagram', url: 'https://www.instagram.com/arthur_jaf' },
-] as const
+]
 
 export const SECTION_IDS: readonly SectionId[] = [
   'inicio',

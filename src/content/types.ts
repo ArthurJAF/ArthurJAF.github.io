@@ -3,6 +3,8 @@ export type Lang = 'pt' | 'en'
 
 export type SectionId = 'inicio' | 'sobre' | 'experiencia' | 'competencias' | 'formacao' | 'contato'
 
+export type NetworkName = 'LinkedIn' | 'GitHub' | 'Instagram'
+
 export type GroupId = 'linguagens' | 'frameworks' | 'testes' | 'ferramentas'
 
 interface Job {
@@ -55,9 +57,12 @@ export interface Content {
   contact: {
     heading: string
     text: string
+    /** O que a pessoa encontra em cada rede. */
+    networks: Record<NetworkName, string>
     copyEmail: string
     copied: string
     copyFailed: string
     newTab: string
+    tidy: string
   }
 }

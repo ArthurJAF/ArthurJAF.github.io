@@ -1,3 +1,4 @@
+import { EMAIL } from './shared'
 import type { Content } from './types'
 
 export const en: Content = {
@@ -135,9 +136,11 @@ export const en: Content = {
   contact: {
     heading: 'Let’s talk',
     text: 'Write to me or find me online.',
+    networks: { LinkedIn: 'My career', GitHub: 'My code', Instagram: 'Outside work' },
     copyEmail: 'Copy email',
     copied: 'Email copied',
-    copyFailed: 'Could not copy. Please select the address above.',
+    copyFailed: `Couldn’t copy. The address is ${EMAIL}.`,
     newTab: 'opens in a new tab',
+    tidy: 'Tidy up',
   },
 }

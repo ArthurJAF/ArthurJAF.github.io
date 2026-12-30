@@ -42,7 +42,7 @@ export function Nav() {
   return (
     <MotionConfig reducedMotion="user">
       <nav ref={navRef} className="nav" aria-label={t.nav.label} data-open={open || undefined} data-scrolled={scrolled || undefined}>
-        <img className="nav-logo" src="/logo.svg" alt="" width="32" height="36" />
+        <img className="nav-logo" src="/logo.svg" alt="" width="40" height="37" />
         <button
           ref={toggleRef}
           type="button"

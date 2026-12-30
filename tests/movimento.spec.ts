@@ -74,42 +74,28 @@ test('ligar menos movimento acende a luz de Competências, sem desfazer a escolh
   await expect(section).not.toHaveAttribute('data-lit')
 })
 
-test('o aquário 3D dá lugar às águas-vivas paradas ao ligar menos movimento, e volta ao desligar', async ({ page }) => {
+test('ligar menos movimento para os adesivos onde estão, e os links continuam funcionando', async ({ page, context }) => {
+  await context.route(/instagram\.com/, (route) => route.fulfill({ body: 'ok' }))
   await open(page)
-  await page.locator('#contato').evaluate((section) => section.scrollIntoView({ behavior: 'instant' }))
-  const scene = page.locator('.tank-scene')
-  await expect(scene).toHaveAttribute('data-scene', 'on', { timeout: 15_000 })
+  await page.locator('#contato').evaluate((section) => section.scrollIntoView({ behavior: 'instant', block: 'end' }))
+  const holder = page.locator('[data-sticker=Instagram]')
+  // Liga no meio da queda: ele vai direto ao chão.
+  await expect(holder).toHaveAttribute('data-fallen', { timeout: 10_000 })
   await preferLess(page)
-  await expect(scene.locator('canvas')).toHaveCount(0)
-  await expect(scene.locator('.drawn-jelly').first()).toBeVisible()
-  await page.emulateMedia({ reducedMotion: 'no-preference' })
-  await expect(scene).toHaveAttribute('data-scene', 'on', { timeout: 15_000 })
-})
+  const place = () => holder.evaluate((element) => element.style.transform + element.querySelector<SVGElement>('.sticker-body')!.style.transform)
+  await page.waitForTimeout(100)
+  const before = await place()
 
-test('o aquário não fica em branco ao mudar o tamanho da janela', async ({ page }) => {
-  await open(page)
-  await page.locator('#contato').evaluate((section) => section.scrollIntoView({ behavior: 'instant' }))
-  await expect(page.locator('.tank-scene')).toHaveAttribute('data-scene', 'on', { timeout: 15_000 })
-  // Lê a cena no mesmo quadro do redimensionamento, logo depois de o site reagir a ele.
-  await page.evaluate(() => {
-    const host = document.querySelector('.tank-scene')!
-    const painted: number[] = []
-    Object.assign(window, { painted })
-    let first = true
-    new ResizeObserver(() => {
-      if (first) {
-        first = false
-        return
-      }
-      const copy = Object.assign(document.createElement('canvas'), { width: 200, height: 150 })
-      const context = copy.getContext('2d')!
-      context.drawImage(host.querySelector('canvas')!, 0, 0, 200, 150)
-      painted.push(context.getImageData(0, 0, 200, 150).data.filter((value, index) => index % 4 === 3 && value > 0).length)
-    }).observe(host)
-  })
-  const { width, height } = page.viewportSize()!
-  await page.setViewportSize({ width: width - 40, height })
-  const painted = () => page.evaluate(() => (window as unknown as { painted: number[] }).painted)
-  await expect.poll(async () => (await painted()).length).toBeGreaterThan(0)
-  expect(Math.min(...(await painted()))).toBeGreaterThan(100)
+  const box = (await holder.boundingBox())!
+  const [x, y] = [box.x + box.width / 2, box.y + box.height / 2]
+  await page.mouse.move(x, y)
+  await page.mouse.down()
+  await page.mouse.move(x - 120, y - 200, { steps: 6 })
+  await page.mouse.up()
+  await page.waitForTimeout(300)
+  expect(await place()).toBe(before)
+
+  const popup = context.waitForEvent('page')
+  await holder.locator('a').click()
+  expect((await popup).url()).toContain('instagram.com/arthur_jaf')
 })

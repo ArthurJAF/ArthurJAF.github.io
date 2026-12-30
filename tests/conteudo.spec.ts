@@ -49,7 +49,7 @@ test('troca todo o texto para inglês e lembra a escolha', async ({ page }) => {
   // Linhas iguais nos dois idiomas só podem ser nomes próprios, tecnologias ou contato.
   const same = english.split('\n').filter((line) => line.trim() && portuguese.split('\n').includes(line))
   const allowed =
-    /^(ARTHUR|JARDIM|Grupo Águas do Brasil|Fortcode|Universidade Federal Fluminense|CEFET\/RJ|Frameworks|LinkedIn|GitHub|Instagram|arthurjaf@gmail\.com|Python|SQL|HTML|CSS|JavaScript|TypeScript|PHP|Bootstrap|React|Laravel|Selenium|TIR \(Protheus\)|Botmaker|Git|Power BI|Figma|2021 – 2023)$/i
+    /^(ARTHUR|JARDIM|Grupo Águas do Brasil|Fortcode|Universidade Federal Fluminense|CEFET\/RJ|Frameworks|LinkedIn|GitHub|Instagram|arthurjaf@gmail\.com|Python|SQL|HTML|CSS|JavaScript|TypeScript|PHP|Bootstrap|React|Laravel|Selenium|TIR \(Protheus\)|Botmaker|Git|Hub|Power BI|Figma|2021 – 2023)$/i
   expect(same.filter((line) => !allowed.test(line.trim()))).toEqual([])
 
   await page.reload()
@@ -99,7 +99,11 @@ test('avisa quando não dá para copiar', async ({ page }) => {
   })
   await open(page)
   await page.getByRole('button', { name: 'Copiar e-mail' }).click()
-  await expect(page.locator('.copy-status')).toContainText('Não deu para copiar')
+  const status = page.locator('.copy-status')
+  await expect(status).toHaveText('Não deu para copiar. O endereço é arthurjaf@gmail.com.')
+  // O endereço no adesivo não dá para selecionar; o do aviso, sim.
+  await status.evaluate((element) => getSelection()!.selectAllChildren(element))
+  expect(await page.evaluate(() => getSelection()!.toString())).toContain('arthurjaf@gmail.com')
 })
 
 test('o botão do CV acompanha a existência do arquivo', async ({ page }) => {
@@ -142,9 +146,9 @@ test('publica os avisos de licença de terceiros', async ({ request }) => {
   const response = await request.get('/THIRD-PARTY-NOTICES.txt')
   expect(response.ok()).toBe(true)
   const text = await response.text()
-  for (const name of ['React Bits', 'David Haz', 'Commons Clause', 'three.js', 'Archivo', 'Motion']) expect(text).toContain(name)
+  for (const name of ['React Bits', 'David Haz', 'Commons Clause', 'Archivo', 'Motion']) expect(text).toContain(name)
   // O que saiu do site também sai do aviso.
-  expect(text).not.toMatch(/SquishSwitch|react-three/)
+  expect(text).not.toMatch(/SquishSwitch|three/i)
 })
 
 test('destaca as palavras-chave das experiências nos dois idiomas', async ({ page }) => {
@@ -169,15 +173,16 @@ test('as 16 tecnologias estão em texto, sem nota de nível', async ({ page }) =
   expect(text).not.toMatch(/\d+\s?%|\*\*/)
 })
 
-test('a mesa de som não existe mais, e o 3D fica fora do carregamento inicial', async ({ page }) => {
-  const scripts: string[] = []
-  page.on('request', (request) => request.resourceType() === 'script' && scripts.push(request.url()))
+test('a mesa de som e o 3D não existem mais, e o JavaScript é um arquivo só, leve', async ({ page }) => {
   await open(page)
+  await page.locator('#contato').evaluate((section) => section.scrollIntoView({ behavior: 'instant' }))
   await page.waitForLoadState('networkidle')
   await expect(page.locator('canvas, input[type=range], [role=switch]')).toHaveCount(0)
+  const scripts = readdirSync('dist/assets').filter((file) => file.endsWith('.js'))
   expect(scripts).toHaveLength(1)
-  const main = readFileSync(join('dist/assets', scripts[0].split('/').pop()!), 'utf8')
-  expect(main).not.toMatch(/AudioContext|WebGLRenderer/)
+  const main = readFileSync(join('dist/assets', scripts[0]), 'utf8')
+  expect(main).not.toMatch(/AudioContext|WebGLRenderer|aquarium/i)
+  expect(readFileSync('package.json', 'utf8')).not.toMatch(/"(@types\/)?three"/)
   expect(gzipSync(main).length).toBeLessThan(200 * 1024)
 })
 

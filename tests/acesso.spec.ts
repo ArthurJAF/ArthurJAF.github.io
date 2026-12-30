@@ -53,12 +53,16 @@ for (const theme of ['claro', 'escuro']) {
         }
         // O contorno fica por fora do elemento, sobre o fundo da seção.
         const section = element.closest('main > section')
+        // Nos adesivos, quem marca o foco é um anel que acompanha o recorte.
+        const ring = element.querySelector('.sticker-ring')
+        const ringStyle = ring && getComputedStyle(ring)
+        const color = ringStyle ? ringStyle.stroke : style.outlineColor
         const [dark, bright] = section
-          ? [light(style.outlineColor), light(getComputedStyle(section).backgroundColor)].sort((a, b) => a - b)
+          ? [light(color), light(getComputedStyle(section).backgroundColor)].sort((a, b) => a - b)
           : [0, 1]
         return {
           id: element.outerHTML.slice(0, 160),
-          visible: style.outlineStyle !== 'none' && parseFloat(style.outlineWidth) >= 2,
+          visible: ringStyle ? ringStyle.opacity === '1' : style.outlineStyle !== 'none' && parseFloat(style.outlineWidth) >= 2,
           contrast: (bright + 0.05) / (dark + 0.05),
         }
       })

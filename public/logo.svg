@@ -1,8 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="90 68 636 718">
-  <path d="M408 110 684 247V607L408 744 132 607V247Z" fill="#14201A" stroke="#14201A" stroke-width="56" stroke-linejoin="round"/>
-  <path d="M408 140 672 266V588L408 714 144 588V266Z" fill="#4DA564"/>
-  <circle cx="408" cy="423" r="235" fill="#14201A"/>
-  <path d="M318 250H382L446 432H386L349 322 311 432H256Z" fill="#fff"/>
-  <path d="M240 467H455L470 510H305Q276 512 268 540L250 598H193Z" fill="#B0623E"/>
-  <path d="M500 252H556V526Q554 606 474 610H328V557H456Q498 554 500 512Z" fill="#fff"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="107 153 768 717" fill="#fff">
+  <path d="M445 153 714.5 713A60 60 0 0 1 622 697L445 327 335 558.5H484L520 634H298.5L191.5 859H107Z"/>
+  <path d="M585 163.5H875V669A201 201 0 0 1 475 700.5H553.5A124.5 124.5 0 0 0 798 669V239H621.5Z"/>
 </svg>

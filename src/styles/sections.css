@@ -45,9 +45,10 @@ main > section {
 }
 
 #contato {
-  --bg: #0e5672;
-  --fg: #f1f8fa;
-  --accent: #ffd59e;
+  --bg: #e8a27d;
+  --accent: #5a220b;
+  --sticker-edge: #fff;
+  --sticker-shadow: #4a1c08;
 }
 
 [data-theme='escuro'] {
@@ -75,7 +76,11 @@ main > section {
   }
 
   #contato {
-    --bg: #07293a;
+    --bg: #43200f;
+    --fg: #f8eae0;
+    --accent: #ffd59e;
+    --sticker-edge: #f6f3ee;
+    --sticker-shadow: #0c0400;
   }
 }
 
@@ -695,443 +700,394 @@ main > .skills {
   margin-top: 1.25rem;
 }
 
-/* Contato: um aquário. As águas-vivas ficam atrás, os links boiam na frente e a água passa da borda de cima. */
-#contato {
-  --bg: #0b4a66;
-  --surface: #166a88;
-  --deep: #052c40;
-  --water-back: rgb(28 116 146 / 0.75);
-  --water-front: #166a88;
-  --ray: rgb(214 244 250 / 0.13);
-}
-
-[data-theme='escuro'] #contato {
-  --bg: #07293a;
-  --surface: #0b3a50;
-  --deep: #020f18;
-  --water-back: rgb(18 78 104 / 0.75);
-  --water-front: #0b3a50;
-  --ray: rgb(190 226 240 / 0.07);
-}
-
+/* Contato: quatro adesivos sobre fundo liso. O lugar de origem de cada um é o do CSS; o movimento só desloca a partir dele. */
 .contact {
+  /* Uma medida para tudo: título e adesivos crescem juntos, pela largura ou pela altura da tela. */
+  --u: min(1vw, 1.6svh);
+  isolation: isolate;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  padding-bottom: 7rem;
-  /* Só nos lados: em cima, a água sai do aquário. */
-  overflow-x: clip;
+  overflow: clip;
 }
 
-.contact > * {
-  position: relative;
+main > .contact {
+  padding-block: calc(var(--nav-h) + 1.75rem) 1.25rem;
 }
 
-.contact h2 {
-  font-size: clamp(4.4rem, min(14vw, 26svh), 17rem);
-}
-
-.contact-text {
-  margin-top: clamp(1.75rem, 4svh, 4rem);
-}
-
-.contact-email {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem 1.75rem;
-}
-
-.email {
-  font-size: clamp(1.9rem, 5.2vw, 5.5rem);
-  font-stretch: 68%;
-  font-weight: 700;
-  line-height: 1.1;
-  text-decoration: underline;
-  text-decoration-thickness: 0.05em;
-  text-underline-offset: 0.16em;
-  user-select: text;
-}
-
-.email:hover {
-  color: var(--accent);
-}
-
-.copy-status {
-  width: 100%;
-  min-height: 1.55em;
-  font-weight: 650;
-}
-
-.contact-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 clamp(0rem, 5vw, 6rem);
-  margin-left: -1.25rem;
-}
-
-/* Cada link é uma bolha. */
-.contact-links a {
-  display: grid;
-  place-items: center;
-  width: clamp(6.5rem, 9.5vw, 10rem);
-  aspect-ratio: 1;
-  border: 2px solid rgb(241 248 250 / 0.55);
-  border-radius: 50%;
-  background-color: rgb(4 42 60 / 0.5);
-  background-image: radial-gradient(circle at 30% 20%, rgb(255 255 255 / 0.4), transparent 26%);
-  font-size: clamp(1rem, 1.25vw, 1.4rem);
-  font-weight: 650;
-  text-decoration: none;
-  transition:
-    background-color 0.2s,
-    color 0.2s;
-}
-
-.contact-links a:hover {
-  background-color: var(--fg);
-  color: var(--bg);
-}
-
-.contact-links li:nth-child(2) {
-  margin-top: 2.5rem;
-}
-
-.contact-links li:nth-child(3) {
-  margin-top: 0.75rem;
-}
-
-/* A folga em volta faz o item parar antes de o ponteiro chegar nele. */
-.float {
-  display: inline-block;
-  margin-left: -1.25rem;
-  padding: 1.25rem;
-  animation: float 7s ease-in-out infinite;
-}
-
-.contact-links .float {
-  margin-left: 0;
-}
-
-.float:nth-child(2) {
-  animation-duration: 8.5s;
-  animation-delay: -3s;
-}
-
-.float:nth-child(3) {
-  animation-duration: 6.2s;
-  animation-delay: -5s;
-}
-
-@keyframes float {
-  0%,
-  100% {
-    transform: translate(0, -5px) rotate(-0.4deg);
-  }
-  50% {
-    transform: translate(5px, 7px) rotate(0.5deg);
-  }
-}
-
-.contact > :is(.tank, .spill) {
+/* Por onde os adesivos andam: abaixo do menu, com o chão na borda de baixo. */
+.sticker-area {
   position: absolute;
+  inset: var(--nav-h) 0.4rem 0.35rem;
   pointer-events: none;
 }
 
-.tank {
-  inset: 0;
-  overflow: hidden;
-  background: linear-gradient(var(--surface), var(--bg) 42%, var(--deep));
+.contact h2 {
+  /* Uma palavra por linha: ao lado da primeira cabe um adesivo. */
+  width: min-content;
+  font-size: clamp(4.25rem, 20vw, 13rem);
 }
 
-.tank-rays {
-  position: absolute;
-  inset: -10% -10% 25%;
-  background: repeating-linear-gradient(
-    104deg,
-    transparent 0 7%,
-    var(--ray) 9% 12%,
-    transparent 15% 19%,
-    var(--ray) 21% 22%,
-    transparent 25% 31%
-  );
-  mask-image: linear-gradient(#000, transparent 92%);
-  animation: rays 14s ease-in-out infinite alternate;
+.contact-text {
+  margin-top: 1.5rem;
 }
 
-@keyframes rays {
-  to {
-    transform: translateX(6%);
-    opacity: 0.6;
+.copy-email {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+}
+
+.copy-email .button {
+  z-index: 1;
+}
+
+/* O lugar da confirmação fica reservado: aparecer não empurra nem cobre nada. */
+.copy-status {
+  display: flex;
+  align-items: center;
+  min-width: 9rem;
+  min-height: 3rem;
+}
+
+.copy-tag {
+  padding: 0.3rem 0.8rem;
+  border: 3px solid var(--sticker-edge);
+  border-radius: 0.5rem;
+  background: #1f5c36;
+  color: #f3f6f1;
+  box-shadow: 0 2px 5px rgb(40 14 2 / 0.4);
+  font-size: 1rem;
+  font-stretch: 85%;
+  font-weight: 700;
+  line-height: 1.3;
+  white-space: nowrap;
+  rotate: -4deg;
+  animation:
+    copy-tag 0.6s var(--ease),
+    copy-tag-out 0.25s 3.75s forwards;
+}
+
+@keyframes copy-tag {
+  0% {
+    transform: translateX(-105%) rotate(4deg) scale(0.8);
+  }
+  62% {
+    transform: translateX(0) rotate(-3deg) scale(1.1);
+  }
+  80% {
+    transform: scale(1.05, 0.93);
   }
 }
 
-.tank-scene {
-  position: absolute;
-  inset: 0;
+@keyframes copy-tag-out {
+  to {
+    opacity: 0;
+  }
 }
 
-.tank-scene canvas {
-  position: absolute;
-  inset: 0;
+.copy-failed {
+  max-width: 19rem;
+  font-weight: 650;
+  line-height: 1.35;
+  user-select: text;
+}
+
+.stickers {
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+  margin-top: 1rem;
+}
+
+.sticker-holder {
+  flex: none;
+  pointer-events: none;
+}
+
+.sticker {
+  position: relative;
+  display: block;
+  /* O gesto vertical continua rolando a página. */
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.sticker:focus-visible {
+  outline: 3px solid transparent;
+}
+
+.sticker svg {
   width: 100%;
-  height: 100%;
-  opacity: 0;
-  transition: opacity 0.9s;
+  overflow: visible;
 }
 
-.tank-scene[data-scene] canvas {
+.sticker .sticker-shadow {
+  position: absolute;
+  inset: 0;
+  fill: var(--sticker-shadow);
+  stroke: var(--sticker-shadow);
+  opacity: 0.5;
+  filter: blur(3px);
+}
+
+.sticker-body {
+  position: relative;
+}
+
+.sticker-edge {
+  fill: var(--sticker-edge);
+  stroke: var(--sticker-edge);
+}
+
+/* O foco acompanha o recorte, com um respiro entre a borda e o anel. */
+.sticker-ring,
+.sticker-gap {
+  fill: none;
+  stroke-linejoin: round;
+  opacity: 0;
+}
+
+.sticker-ring {
+  stroke: var(--fg);
+  stroke-width: 50px;
+}
+
+.sticker-gap {
+  stroke: var(--bg);
+  stroke-width: 36px;
+}
+
+.sticker:focus-visible :is(.sticker-ring, .sticker-gap) {
   opacity: 1;
 }
 
-.tank-scene[data-scene] .drawn-jelly {
-  display: none;
+.sticker-face,
+.sticker-ink {
+  transition: fill 0.2s;
 }
 
-/* O vidro: reflexo nos lados e base mais grossa. */
-.tank-glass {
-  position: absolute;
-  inset: 0;
-  border: solid rgb(222 243 248 / 0.3);
-  border-width: 0 4px 10px;
-  background: linear-gradient(90deg, rgb(255 255 255 / 0.16), transparent 1.6%, transparent 98.4%, rgb(255 255 255 / 0.12));
+.sticker-face {
+  fill: var(--face);
 }
 
-.drawn-jelly {
-  position: absolute;
-  opacity: 0.6;
-  animation: drift var(--time) ease-in-out infinite alternate;
+.sticker-ink {
+  fill: var(--ink);
 }
 
-.drawn-bell {
-  fill: currentcolor;
-  fill-opacity: 0.35;
-  stroke: currentcolor;
-  stroke-width: 2;
+.sticker-hit {
+  fill: transparent;
+  stroke: transparent;
+  pointer-events: all;
+  cursor: pointer;
 }
 
-.drawn-inner {
-  fill: currentcolor;
-  fill-opacity: 0.45;
+.sticker[data-dragging] .sticker-hit {
+  cursor: grabbing;
 }
 
-.drawn-arms {
-  fill: none;
-  stroke: currentcolor;
-  stroke-width: 2.5;
-  stroke-linecap: round;
-  stroke-opacity: 0.6;
+.sticker text {
+  font-family: 'Archivo Variable', 'Reserva condensada', sans-serif;
+  font-weight: 850;
+  text-anchor: middle;
 }
 
-@keyframes drift {
-  to {
-    transform: translateY(-1.5rem) rotate(4deg);
+.sticker .sticker-phrase {
+  font-size: 31px;
+  font-stretch: 88%;
+  font-weight: 700;
+}
+
+[data-sticker='email'] {
+  --face: #fffaf0;
+  --ink: #14201a;
+  align-self: center;
+  width: 100%;
+  max-width: 44rem;
+  margin-block: 0.75rem 0.9rem;
+}
+
+.sticker-stripe-a {
+  fill: #b23c1c;
+}
+
+.sticker-stripe-b {
+  fill: #0e5672;
+}
+
+.sticker .sticker-address {
+  font-size: 88px;
+  font-stretch: 66%;
+  font-weight: 750;
+}
+
+[data-sticker='LinkedIn'] {
+  --face: #0e5672;
+  --ink: #f1f8fa;
+  width: 66vw;
+}
+
+[data-sticker='LinkedIn'] .sticker-name,
+.sticker-relief {
+  font-size: 84px;
+  font-stretch: 62%;
+}
+
+.sticker-relief {
+  fill: #052c40;
+  stroke: #052c40;
+  stroke-width: 4px;
+}
+
+[data-sticker='Instagram'] {
+  --face: #ffd24f;
+  --ink: #6e1f1a;
+  align-self: flex-end;
+  width: 68vw;
+  margin-top: -1.5rem;
+}
+
+[data-sticker='Instagram'] .sticker-name {
+  font-size: 62px;
+  font-stretch: 78%;
+}
+
+[data-sticker='GitHub'] {
+  --face: #14201a;
+  --ink: #ffd98a;
+  order: 1;
+  width: 50vw;
+  margin-top: -1.25rem;
+}
+
+[data-sticker='GitHub'] .sticker-name {
+  font-size: 76px;
+  font-stretch: 80%;
+  letter-spacing: -0.03em;
+}
+
+[data-sticker='GitHub'] .sticker-phrase {
+  font-size: 27px;
+  font-stretch: 95%;
+}
+
+[data-sticker='email']:is(:hover, :focus-within) {
+  --face: #ffe3a1;
+  --ink: #6e1f1a;
+}
+
+[data-sticker='LinkedIn']:is(:hover, :focus-within) {
+  --face: #07405a;
+  --ink: #ffd98a;
+}
+
+[data-sticker='GitHub']:is(:hover, :focus-within) {
+  --face: #1f5c36;
+  --ink: #fff;
+}
+
+[data-sticker='Instagram']:is(:hover, :focus-within) {
+  --face: #6e1f1a;
+  --ink: #ffd24f;
+}
+
+/* No celular, fica ao lado do último adesivo. Embaixo sobra uma faixa livre: o chão, para quem cair. */
+.tidy {
+  align-self: flex-end;
+  min-height: 2.75rem;
+  margin: -4rem 0 calc(54vw + 1.25rem);
+  padding: 0.3rem 1.1rem;
+  font-size: 1rem;
+  visibility: hidden;
+}
+
+.tidy[data-shown] {
+  visibility: visible;
+}
+
+@media (min-width: 600px) {
+  .stickers {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 2rem;
+  }
+
+  /* Aqui o botão cabe no chão, à esquerda. */
+  .tidy {
+    align-self: flex-start;
+    margin-block: calc(23vw - 2.75rem) 0;
+  }
+
+  [data-sticker='email'] {
+    align-self: flex-start;
+  }
+
+  .stickers .sticker-holder {
+    align-self: center;
+    margin-top: 0;
+    order: 0;
+  }
+
+  .stickers :is([data-sticker='LinkedIn'], [data-sticker='Instagram']) {
+    width: 32vw;
+  }
+
+  .stickers [data-sticker='GitHub'] {
+    width: 24vw;
   }
 }
 
-.bubble {
-  position: absolute;
-  aspect-ratio: 1;
-  border: 1.5px solid rgb(241 248 250 / 0.5);
-  border-radius: 50%;
-  animation: rise var(--time) linear calc(var(--time) * var(--start) * -1) infinite;
-}
-
-@keyframes rise {
-  from {
-    transform: translate(0, 60svh);
-  }
-  50% {
-    transform: translate(12px, 0);
-  }
-  to {
-    transform: translate(-6px, -70svh);
-  }
-}
-
-/* A água que passa da borda: ondas acima do vidro, gotas que saltam e filetes que escorrem por fora. */
-.spill {
-  inset: 0 0 auto;
-  isolation: isolate;
-}
-
-/* A borda do vidro. A onda de trás passa por dentro dela, e a da frente, por cima. */
-.spill-rim {
-  position: absolute;
-  inset: -0.35rem 0 auto;
-  height: 0.7rem;
-  background: linear-gradient(#e3f4f8, #8fbccb 35%, #d6eef4 60%, #5f97ab);
-}
-
-[data-theme='escuro'] .spill-rim {
-  background: linear-gradient(#a9c9d3, #44707f 35%, #8fb4c0 60%, #2c5564);
-}
-
-.spill-wave {
-  position: absolute;
-  bottom: -0.6rem;
-  left: 0;
-  display: flex;
-  width: 200%;
-  height: clamp(1.75rem, 3.2vw, 3rem);
-  fill: var(--water-front);
-  transform-origin: 25% 100%;
-  animation: wave 13s linear infinite;
-}
-
-.spill-wave[data-layer='back'] {
-  bottom: 0;
-  z-index: -1;
-  height: clamp(2.4rem, 4.4vw, 4.2rem);
-  fill: var(--water-back);
-  animation: wave 19s linear infinite reverse;
-}
-
-.spill-wave svg {
-  flex: 1;
-  width: 50%;
-  height: 100%;
-}
-
-@keyframes wave {
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-.spill-drop {
-  position: absolute;
-  top: -1.4rem;
-  width: 0.6rem;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: var(--water-front);
-  animation: leap var(--time) var(--delay) infinite;
-}
-
-.spill-drop:nth-child(odd) {
-  width: 0.4rem;
-}
-
-@keyframes leap {
-  0% {
-    transform: translate(0, 1rem) scale(0.4);
-    animation-timing-function: cubic-bezier(0.2, 0.7, 0.5, 1);
-  }
-  14% {
-    transform: translate(calc(var(--shift) * 0.55), var(--up)) scale(1);
-    animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.5);
-  }
-  30%,
-  100% {
-    transform: translate(var(--shift), 1.4rem) scale(0.7);
-  }
-}
-
-/* Os filetes nascem na borda: acima dela, ficam escondidos. */
-.spill-runs {
-  position: absolute;
-  inset: 0 0 auto;
-  height: 18rem;
-  overflow: hidden;
-}
-
-/* Um filete: rastro fino e uma gota pesada na ponta. */
-.spill-run {
-  position: absolute;
-  top: 0;
-  transform-origin: top;
-  animation: run var(--time) var(--delay) cubic-bezier(0.45, 0, 0.7, 1) infinite;
-}
-
-.spill-run::before {
-  position: absolute;
-  inset: 0 32% 0.3rem;
-  border-radius: 999px;
-  background: linear-gradient(rgb(190 230 242 / 0.32), rgb(190 230 242 / 0.06) 70%, rgb(190 230 242 / 0.3));
-  content: '';
-}
-
-.spill-run::after {
-  position: absolute;
-  inset: auto 0 0;
-  aspect-ratio: 0.72;
-  border-radius: 50% 50% 50% 50% / 68% 68% 32% 32%;
-  background: radial-gradient(circle at 35% 62%, rgb(255 255 255 / 0.85) 0 10%, rgb(200 236 246 / 0.45) 34%, rgb(150 208 226 / 0.3));
-  content: '';
-}
-
-@keyframes run {
-  0% {
-    transform: translateY(-101%);
-    opacity: 0;
-  }
-  8% {
-    opacity: 1;
-  }
-  30% {
-    transform: translateY(-72%);
-  }
-  44% {
-    transform: translateY(-64%);
-  }
-  88% {
-    transform: translateY(12%);
-    opacity: 1;
-  }
-  100% {
-    transform: translateY(38%);
-    opacity: 0;
-  }
-}
-
-.contact:not([data-moving]) :is(.float, .tank-rays, .bubble, .drawn-jelly, .spill-wave, .spill-drop, .spill-run),
-.float:is(:hover, :focus-within) {
-  animation-play-state: paused;
-}
-
-/* Em tela larga, os links boiam soltos à direita do e-mail. */
-@media (min-width: 1100px) {
-  .contact {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    align-content: start;
-    column-gap: 2rem;
+/* Em tela larga, as redes ficam soltas à direita, e o chão, livre embaixo delas. */
+@media (min-width: 1000px) {
+  main > .contact {
+    padding-top: calc(var(--nav-h) + 3 * var(--u));
   }
 
   .contact h2 {
-    grid-column: 1 / -1;
+    font-size: calc(15 * var(--u));
   }
 
-  .contact .contact-links {
-    grid-area: 2 / 2 / span 2;
-    gap: 0;
-    margin: 1.5rem 0 0;
+  .contact-text {
+    margin-top: calc(1.8 * var(--u));
   }
 
-  .contact-links li:nth-child(2) {
-    margin-top: 7rem;
+  [data-sticker='email'] {
+    width: calc(46 * var(--u));
+    max-width: none;
+    margin-block: calc(var(--u) + 0.6rem);
   }
 
-  .contact-links li:nth-child(3) {
-    margin-top: 1.75rem;
-  }
-}
-
-@media (max-width: 599px) {
-  .contact-links .float {
-    padding: 0.5rem;
+  .stickers {
+    margin: 0;
   }
 
-  .contact .contact-links {
-    gap: 0;
-    margin-left: -0.5rem;
+  .stickers .sticker-holder {
+    position: absolute;
   }
 
-  /* As três bolhas cabem na mesma linha. */
-  .contact-links a {
-    width: 24vw;
-    font-size: min(1rem, 4.2vw);
+  .stickers [data-sticker='LinkedIn'] {
+    top: calc(var(--nav-h) + 0.6 * var(--u));
+    left: calc(var(--gutter) + 38 * var(--u));
+    width: calc(25 * var(--u));
+  }
+
+  .stickers [data-sticker='Instagram'] {
+    top: calc(var(--nav-h) + 3 * var(--u));
+    right: calc(2.5 * var(--u));
+    width: calc(27 * var(--u));
+  }
+
+  .stickers [data-sticker='GitHub'] {
+    top: calc(var(--nav-h) + 20.5 * var(--u));
+    right: calc(17 * var(--u));
+    width: calc(21 * var(--u));
+  }
+
+  .tidy {
+    margin-block: 0.75rem 0;
   }
 }
 

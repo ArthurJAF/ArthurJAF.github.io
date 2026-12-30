@@ -36,8 +36,14 @@ html {
   scroll-behavior: smooth;
   /* O menu fixo não pode cobrir o elemento em foco. */
   scroll-padding-top: calc(var(--nav-h) + 0.75rem);
-  scrollbar-color: var(--fg) var(--bg);
+  /* A barra some, mas a página continua rolando. */
+  scrollbar-width: none;
   -webkit-text-size-adjust: 100%;
+}
+
+/* Safari anterior ao 18.2. */
+html::-webkit-scrollbar {
+  display: none;
 }
 
 body {
@@ -97,7 +103,7 @@ h3 {
 
 a {
   color: inherit;
-  text-underline-offset: 0.2em;
+  text-decoration: none;
 }
 
 :focus-visible {
@@ -147,7 +153,6 @@ main:focus {
   color: var(--bg);
   font: inherit;
   font-weight: 650;
-  text-decoration: none;
   cursor: pointer;
   transition:
     background-color 0.2s,
@@ -194,7 +199,7 @@ main:focus {
 }
 
 .nav-logo {
-  width: 2rem;
+  width: 2.5rem;
   height: auto;
 }
 
@@ -209,12 +214,11 @@ main:focus {
   min-height: 2.75rem;
   padding: 0 1rem;
   border-radius: 999px;
-  text-decoration: none;
   white-space: nowrap;
 }
 
 .nav li a:hover {
-  text-decoration: underline;
+  color: var(--accent);
 }
 
 .nav li a[aria-current] {
@@ -253,15 +257,12 @@ main:focus {
 }
 
 .lang button:hover {
-  text-decoration: underline;
-  text-underline-offset: 0.35em;
+  color: var(--accent);
 }
 
 .lang button[aria-pressed='true'] {
+  color: var(--accent);
   font-weight: 750;
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 0.35em;
 }
 
 @media (max-width: 899px) {

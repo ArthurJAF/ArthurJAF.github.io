@@ -1,47 +1,43 @@
-import { useEffect, useState, type MouseEvent } from 'react'
+import { useEffect, useState } from 'react'
 import { EMAIL } from '../content/shared'
 import { useLanguage } from '../i18n/context'
 
-type Status = 'idle' | 'copied' | 'failed'
-
-/** Quem arrasta para selecionar o endereço não quer abrir o programa de e-mail. */
-const keepSelection = (event: MouseEvent) => {
-  if (getSelection()?.toString()) event.preventDefault()
-}
-
-/** O endereço abre o programa de e-mail e pode ser selecionado. Copiar fica em um botão à parte. */
+/** Copiar fica fora dos adesivos, sempre no mesmo lugar. Na falha, o aviso traz o endereço para selecionar. */
 export function CopyEmail() {
   const { t } = useLanguage()
-  const [status, setStatus] = useState<Status>('idle')
+  // Um número por cópia: repetir o clique recomeça a confirmação.
+  const [copied, setCopied] = useState(0)
+  const [failed, setFailed] = useState(false)
 
   useEffect(() => {
-    if (status !== 'copied') return
-    const timer = setTimeout(() => setStatus('idle'), 4000)
+    if (!copied) return
+    const timer = setTimeout(() => setCopied(0), 4000)
     return () => clearTimeout(timer)
-  }, [status])
+  }, [copied])
 
   async function copy() {
     try {
       await navigator.clipboard.writeText(EMAIL)
-      setStatus('copied')
+      setFailed(false)
+      setCopied((count) => count + 1)
     } catch {
-      setStatus('failed')
+      setCopied(0)
+      setFailed(true)
     }
   }
 
   return (
-    <div className="contact-email">
-      <span className="float">
-        <a className="email" href={`mailto:${EMAIL}`} draggable={false} onClick={keepSelection}>
-          {EMAIL}
-        </a>
-      </span>
-      <button type="button" className="button" onClick={copy}>
+    <div className="copy-email">
+      <button type="button" className="button" data-solid onClick={copy}>
         {t.contact.copyEmail}
       </button>
-      <p className="copy-status" role="status">
-        {status === 'copied' && t.contact.copied}
-        {status === 'failed' && t.contact.copyFailed}
+      <p className="copy-status" role="status" data-solid>
+        {copied > 0 && (
+          <span key={copied} className="copy-tag">
+            {t.contact.copied}
+          </span>
+        )}
+        {failed && <span className="copy-failed">{t.contact.copyFailed}</span>}
       </p>
     </div>
   )

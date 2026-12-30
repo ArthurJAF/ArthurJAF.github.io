@@ -56,3 +56,28 @@ test('sobre o nome, o mouse continua sendo a seta normal', async ({ page }) => {
   await open(page)
   await expect(page.locator('.hero-word [data-word] > span').first()).toHaveCSS('cursor', 'default')
 })
+
+test('nenhum link tem sublinhado, em repouso, com foco ou com o ponteiro', async ({ page, isMobile }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await open(page)
+  const links = page.locator('a')
+  expect(await links.count()).toBeGreaterThan(8)
+  const line = (index: number) =>
+    links.nth(index).evaluate((link) => [link, ...link.querySelectorAll('*')].map((part) => getComputedStyle(part).textDecorationLine))
+  for (let index = 0; index < (await links.count()); index++) {
+    expect(new Set(await line(index))).toEqual(new Set(['none']))
+    await links.nth(index).focus()
+    expect(new Set(await line(index))).toEqual(new Set(['none']))
+    if (isMobile || !(await links.nth(index).isVisible())) continue
+    await links.nth(index).hover()
+    expect(new Set(await line(index))).toEqual(new Set(['none']))
+  }
+})
+
+for (const [theme, color] of [['claro', 'rgb(232, 162, 125)'], ['escuro', 'rgb(67, 32, 15)']]) {
+  test(`Contato tem fundo próprio no modo ${theme}`, async ({ page }) => {
+    await page.addInitScript((value) => localStorage.setItem('modo', value), theme)
+    await open(page)
+    await expect(page.locator('#contato')).toHaveCSS('background-color', color)
+  })
+}
