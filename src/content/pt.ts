@@ -77,6 +77,8 @@ export const pt: Content = {
     heading: 'Competências',
     hint: 'Cada canal é um grupo de tecnologias. Suba um fader para ligar o canal.',
     emptyDisplay: 'Suba um fader',
+    emptyDisplaySound: 'Suba um fader para ouvir',
+    sound: 'Som',
     displayLabel: 'Canais ligados',
     on: 'Ligado',
     off: 'Desligado',

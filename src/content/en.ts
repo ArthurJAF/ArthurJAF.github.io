@@ -77,6 +77,8 @@ export const en: Content = {
     heading: 'Skills',
     hint: 'Each channel is a group of technologies. Push a fader up to turn its channel on.',
     emptyDisplay: 'Push a fader up',
+    emptyDisplaySound: 'Push a fader up to listen',
+    sound: 'Sound',
     displayLabel: 'Channels on',
     on: 'On',
     off: 'Off',

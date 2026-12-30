@@ -42,6 +42,9 @@ export interface Content {
     heading: string
     hint: string
     emptyDisplay: string
+    /** Visor com o som ligado e nenhum canal: explica o silêncio. */
+    emptyDisplaySound: string
+    sound: string
     displayLabel: string
     on: string
     off: string
