@@ -4,7 +4,7 @@ import { useLanguage } from '../i18n/context'
 export function Education() {
   const { t } = useLanguage()
   return (
-    <section id="formacao" className="section" aria-labelledby="formacao-titulo">
+    <section id="formacao" className="section education" aria-labelledby="formacao-titulo">
       <h2 id="formacao-titulo">{t.education.heading}</h2>
       <ol className="courses">
         {t.education.courses.map((course) => (

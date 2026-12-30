@@ -1,6 +1,7 @@
+import { Rich } from '../components/Rich'
 import { useLanguage } from '../i18n/context'
 
-/** O primeiro item, o trabalho atual, ocupa a largura toda. Os anteriores dividem a linha de baixo. */
+/** O primeiro item, o trabalho atual, fica em um painel claro. Os anteriores dividem a linha de baixo. */
 export function Experience() {
   const { t } = useLanguage()
   return (
@@ -20,7 +21,9 @@ export function Experience() {
               {job.context && <p>{job.context}</p>}
               <ul>
                 {job.items.map((item) => (
-                  <li key={item}>{item}</li>
+                  <li key={item}>
+                    <Rich text={item} />
+                  </li>
                 ))}
               </ul>
             </div>

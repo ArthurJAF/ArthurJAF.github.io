@@ -1,15 +1,16 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { gzipSync } from 'node:zlib'
 import { expect, test } from '@playwright/test'
 import { collectErrors, LANGS, open, openMenu } from './helpers'
 
 const SECTIONS = ['inicio', 'sobre', 'experiencia', 'competencias', 'formacao', 'contato']
 
-test('mostra as seis seções na ordem, sem projetos', async ({ page }) => {
+test('mostra as seções na ordem, com o abajur fora do menu e sem projetos', async ({ page }) => {
   const errors = collectErrors(page)
   await open(page)
   const ids = await page.locator('main > section').evaluateAll((sections) => sections.map((s) => s.id))
-  expect(ids).toEqual(SECTIONS)
+  expect(ids).toEqual(['inicio', 'abajur', ...SECTIONS.slice(1)])
   await openMenu(page)
   const nav = page.getByRole('navigation')
   await expect(nav.getByRole('link')).toHaveCount(SECTIONS.length)
@@ -135,4 +136,84 @@ test('não expõe telefone nem dados internos', async ({ page }) => {
     const source = readFileSync(join('dist', file), 'utf8').toLowerCase()
     expect(terms.arquivos.filter((term) => source.includes(term.toLowerCase())), file).toEqual([])
   }
+})
+
+test('publica os avisos de licença de terceiros', async ({ request }) => {
+  const response = await request.get('/THIRD-PARTY-NOTICES.txt')
+  expect(response.ok()).toBe(true)
+  const text = await response.text()
+  for (const name of ['React Bits', 'David Haz', 'Commons Clause', 'three.js', 'Archivo', 'Motion']) expect(text).toContain(name)
+  // O que saiu do site também sai do aviso.
+  expect(text).not.toMatch(/SquishSwitch|react-three/)
+})
+
+test('destaca as palavras-chave das experiências nos dois idiomas', async ({ page }) => {
+  const words = {
+    PT: [['testes automatizados', 'Python', 'chatbot', 'Power BI'], ['React', 'TypeScript', 'Laravel', 'TypeScript'], ['Figma']],
+    EN: [['automated regression test', 'Python', 'chatbot', 'Power BI'], ['React', 'TypeScript', 'Laravel', 'TypeScript'], ['Figma']],
+  }
+  for (const lang of LANGS) {
+    await page.goto('/')
+    await page.getByRole('button', { name: new RegExp(`^${lang}`) }).click()
+    for (const [index, expected] of words[lang].entries())
+      await expect(page.locator('#experiencia .job').nth(index).locator('strong')).toHaveText(expected)
+    await expect(page.locator('.job-highlight')).toContainText('50%')
+  }
+})
+
+test('as 16 tecnologias estão em texto, sem nota de nível', async ({ page }) => {
+  await open(page)
+  const text = await page.locator('#competencias').innerText()
+  for (const name of 'Python,SQL,HTML,CSS,JavaScript,TypeScript,PHP,Bootstrap,React,Laravel,Selenium,TIR (Protheus),Botmaker,Git,Power BI,Figma'.split(','))
+    expect(text).toContain(name)
+  expect(text).not.toMatch(/\d+\s?%|\*\*/)
+})
+
+test('a mesa de som não existe mais, e o 3D fica fora do carregamento inicial', async ({ page }) => {
+  const scripts: string[] = []
+  page.on('request', (request) => request.resourceType() === 'script' && scripts.push(request.url()))
+  await open(page)
+  await page.waitForLoadState('networkidle')
+  await expect(page.locator('canvas, input[type=range], [role=switch]')).toHaveCount(0)
+  expect(scripts).toHaveLength(1)
+  const main = readFileSync(join('dist/assets', scripts[0].split('/').pop()!), 'utf8')
+  expect(main).not.toMatch(/AudioContext|WebGLRenderer/)
+  expect(gzipSync(main).length).toBeLessThan(200 * 1024)
+})
+
+for (const id of ['experiencia', 'contato']) {
+  test(`o endereço com #${id} abre direto na seção`, async ({ page }) => {
+    await page.goto(`/#${id}`)
+    await expect.poll(async () => Math.abs((await page.locator(`#${id}`).boundingBox())!.y)).toBeLessThanOrEqual(2)
+  })
+}
+
+test('a abertura diz onde Arthur trabalha e não encosta no nome', async ({ page, isMobile }) => {
+  for (const [width, height] of isMobile ? [[360, 740]] : [[1024, 700], [1200, 800], [1280, 720], [1366, 650], [1440, 900], [1920, 1080]]) {
+    await page.setViewportSize({ width, height })
+    for (const lang of LANGS) {
+      await open(page, lang)
+      await page.evaluate(() => document.fonts.ready)
+      await expect(page.locator('.hero-text')).toContainText('Grupo Águas do Brasil')
+      if (isMobile) continue
+      // A linha do nome tem folga embaixo das letras: 6% da altura.
+      const name = (await page.locator('.hero-word').first().boundingBox())!
+      const text = (await page.locator('.hero-text').boundingBox())!
+      expect(text.y, `${width} px ${lang}`).toBeGreaterThanOrEqual(name.y + name.height * 0.94)
+      await page.evaluate(() => localStorage.clear())
+    }
+  }
+})
+
+test('as três experiências têm nomes de tamanho parecido, e a atual fica em um painel', async ({ page, isMobile }) => {
+  await open(page)
+  const jobs = await page.locator('#experiencia .job').evaluateAll((all) =>
+    all.map((job) => ({ size: parseFloat(getComputedStyle(job.querySelector('h3')!).fontSize), color: getComputedStyle(job).backgroundColor })),
+  )
+  expect(jobs[0].size).toBeGreaterThan(jobs[1].size)
+  expect(jobs[0].size).toBeLessThan(jobs[1].size * 1.5)
+  expect(jobs[0].color).not.toBe(jobs[1].color)
+  if (isMobile) return
+  const share = await page.locator('#experiencia').evaluate((section) => (section as HTMLElement).offsetHeight / innerHeight)
+  expect(share).toBeLessThan(1.1)
 })

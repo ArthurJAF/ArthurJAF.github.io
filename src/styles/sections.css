@@ -1,74 +1,82 @@
-/* Início: o nome, a frase e a mesa, cortada pela base da tela. */
-.hero {
-  display: flex;
-  flex-direction: column;
-  height: max(100svh, 42rem);
-  max-height: 72rem;
-  padding: clamp(0.75rem, 1.6vw, 1.5rem) var(--gutter) 0;
-  overflow: clip;
+/*
+ * Cada seção ocupa pelo menos uma tela e tem fundo próprio, com corte reto entre elas.
+ * As cores ficam todas aqui, por seção e por modo.
+ */
+main > section {
+  position: relative;
+  min-height: 100svh;
+  padding: calc(var(--nav-h) + clamp(2.5rem, 6vw, 6rem)) var(--gutter) clamp(4rem, 7vw, 7rem);
+  /* O fundo da seção chega até o topo da tela, por trás do menu. */
+  scroll-margin-top: calc((var(--nav-h) + 0.75rem) * -1);
+  background: var(--bg);
+  color: var(--fg);
+  transition:
+    background-color 0.6s,
+    color 0.6s;
 }
 
-.hero h1 {
-  display: flex;
-  justify-content: space-between;
-  margin-inline: -0.02em;
-  font-size: 15.7vw;
-  line-height: 0.84;
-  letter-spacing: -0.02em;
-  text-transform: uppercase;
-  white-space: nowrap;
+#abajur {
+  --bg: #c6dcc5;
+  --accent: #7c3f24;
 }
 
-.hero-text {
-  display: grid;
-  grid-template-columns: 7fr 5fr;
-  align-items: end;
-  gap: 1.5rem var(--gutter);
-  margin-top: clamp(1rem, 2vw, 2rem);
+#sobre {
+  --bg: #f3f6f1;
 }
 
-.hero-lead {
-  max-width: 13em;
-  font-size: clamp(2rem, 3.9vw, 4.25rem);
-  font-stretch: 75%;
-  font-weight: 700;
-  line-height: 1.02;
-  letter-spacing: -0.01em;
-  text-wrap: balance;
+#experiencia,
+.skills-dusk {
+  --bg: #1f5c36;
 }
 
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-  margin-top: 1rem;
+#experiencia {
+  --fg: #f3f6f1;
+  --accent: #ffd59e;
 }
 
-.hero-desk {
-  flex: 1;
-  margin-top: clamp(1.25rem, 2.5vw, 2.5rem);
-  perspective: 210vw;
-  perspective-origin: 50% 0;
+#competencias {
+  --bg: #0a0f0c;
+  --fg: #e7eee6;
+  --accent: #ffd98a;
 }
 
-.hero-desk .desk {
-  --tilt: 34deg;
+#formacao {
+  --bg: #f3f6f1;
 }
 
-/* Curso menor e apoio longo: os faders em repouso ficam à vista, acima do menu. */
-.hero-desk .desk {
-  --travel: calc(17 * var(--u));
+#contato {
+  --bg: #0e5672;
+  --fg: #f1f8fa;
+  --accent: #ffd59e;
 }
 
-.hero-desk .strip {
-  padding-bottom: calc(18 * var(--u));
-}
+[data-theme='escuro'] {
+  #abajur {
+    --bg: #1b2a21;
+    --accent: #e6a17c;
+  }
 
-/* Seções sobre o papel */
-.section {
-  --space: clamp(5rem, 10vw, 9.5rem);
-  scroll-margin-top: calc(2.5rem - var(--space));
-  padding: var(--space) var(--gutter) 0;
+  #sobre,
+  #formacao {
+    --bg: #222a26;
+  }
+
+  #experiencia,
+  .skills-dusk {
+    --bg: #0f351f;
+  }
+
+  .job:first-child {
+    --bg: #d5e2d1;
+  }
+
+  #competencias {
+    --bg: #050706;
+  }
+
+  #contato {
+    --bg: #07293a;
+  }
 }
 
 h2 {
@@ -82,103 +90,584 @@ h3 {
   letter-spacing: -0.01em;
 }
 
-.role {
-  color: var(--copper);
-  font-weight: 650;
-}
-
-/* Sobre: campo verde, com a foto encostada na borda. */
-.about {
+/* Início: o nome em duas linhas deslocadas. A frase ocupa o vão ao lado da segunda. */
+.hero {
+  --size: min(21.5vw, 40svh);
   display: grid;
-  grid-template-columns: 7fr 5fr;
-  background: var(--green-deep);
-  color: var(--paper);
+  align-content: center;
 }
 
-.about-text {
+.hero h1 {
+  grid-area: 1 / 1;
   display: flex;
   flex-direction: column;
-  padding: clamp(3.5rem, 7vw, 7rem) var(--gutter) 7rem;
+  font-size: var(--size);
+  line-height: 0.86;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.hero-word:last-child {
+  align-self: flex-end;
+}
+
+.hero-text {
+  grid-area: 1 / 1;
+  align-self: end;
+  /* 2,85em é a largura de JARDIM. */
+  max-width: calc(100% - 2.85 * var(--size) - 1.5rem);
+  padding-bottom: calc(var(--size) * 0.06);
+}
+
+.hero-lead {
+  margin-bottom: 0.6em;
+  font-size: clamp(1.5rem, min(2.7vw, 4.4svh), 3.25rem);
+  font-stretch: 75%;
+  font-weight: 700;
+  line-height: 1.05;
+  text-wrap: balance;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+/* Abajur: a cena fica apoiada na base da seção, e o chão atravessa a tela. */
+.lamp {
+  --floor: #a9c4a9;
+  --skirting: #e4efe2;
+  --outlet: #f7f8f3;
+  --outlet-line: #8fa793;
+  --cord: #2a3a31;
+  --plug: #2a3a31;
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  align-items: end;
+  padding-block: calc(var(--nav-h) + 1.5rem) 0;
+  overflow: clip;
+}
+
+[data-theme='escuro'] .lamp {
+  --floor: #111b15;
+  --skirting: #26382d;
+  --outlet: #55665b;
+  --outlet-line: #2b3a31;
+  --cord: #7d8f83;
+  --plug: #93a599;
+}
+
+.lamp-text {
+  position: relative;
+  z-index: 1;
+  align-self: center;
+  pointer-events: none;
+}
+
+.lamp-text .button {
+  margin-top: 1.75rem;
+  pointer-events: auto;
+}
+
+.lamp-hint {
+  max-width: 7em;
+  font-size: clamp(2.75rem, 5.6vw, 6.25rem);
+  font-stretch: 68%;
+  font-weight: 750;
+  line-height: 0.95;
+  text-wrap: balance;
+}
+
+.lamp-scene {
+  width: 100%;
+  max-height: calc(100svh - var(--nav-h) - 1.5rem);
+  overflow: visible;
+  user-select: none;
+}
+
+.lamp-scene :is(rect, path, circle) {
+  transition:
+    fill 0.6s,
+    stroke 0.6s;
+}
+
+.lamp-floor {
+  fill: var(--floor);
+}
+
+.lamp-skirting {
+  fill: var(--skirting);
+}
+
+.lamp-outlet {
+  fill: var(--outlet);
+  stroke: var(--outlet-line);
+  stroke-width: 2;
+}
+
+.lamp-outlet circle {
+  fill: var(--outlet-line);
+  stroke: none;
+}
+
+.lamp-shadow {
+  fill: #0a120d;
+  opacity: 0.28;
+}
+
+.lamp-pole {
+  fill: #8a4a2e;
+}
+
+.lamp-body {
+  fill: url(#lamp-body);
+}
+
+.lamp-shine {
+  fill: none;
+  stroke: #a9d9b8;
+  stroke-width: 7;
+  stroke-linecap: round;
+  opacity: 0.5;
+}
+
+.lamp-shade {
+  fill: #5b3626;
+}
+
+.lamp-rim {
+  fill: none;
+  stroke: #6e3a24;
+  stroke-width: 7;
+  stroke-linecap: round;
+}
+
+.lamp-cord {
+  fill: none;
+  stroke: var(--cord);
+  stroke-width: 7;
+  stroke-linecap: round;
+  pointer-events: none;
+}
+
+/* Só o plugue captura o toque: no resto da cena, a página rola. */
+.lamp-plug {
+  cursor: grab;
+  touch-action: none;
+}
+
+.lamp-plug:active {
+  cursor: grabbing;
+}
+
+.lamp-grip {
+  fill: transparent;
+}
+
+.lamp-plug-body {
+  fill: var(--plug);
+}
+
+.lamp-plug:hover .lamp-plug-body {
+  fill: var(--accent);
+}
+
+.lamp-plug-lines {
+  fill: none;
+  stroke: var(--bg);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  opacity: 0.55;
+}
+
+.lamp-pins {
+  fill: none;
+  stroke: #b8b29a;
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+
+[data-plugged] .lamp-pins {
+  opacity: 0;
+}
+
+/* A luz: sem energia, falha duas vezes e se recolhe para dentro do abajur. */
+.lamp-glow,
+.lamp-pool,
+.lamp-shade-lit {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+  animation: lamp-off 0.65s;
+}
+
+[data-plugged] :is(.lamp-glow, .lamp-pool, .lamp-shade-lit) {
+  opacity: 1;
+  animation: lamp-on 0.45s;
+}
+
+[data-plugged] .lamp-pool {
+  opacity: 0.8;
+}
+
+@keyframes lamp-off {
+  0% {
+    opacity: 1;
+  }
+  15% {
+    opacity: 0.15;
+  }
+  30% {
+    opacity: 0.85;
+  }
+  45% {
+    opacity: 0.25;
+    transform: scale(0.9);
+  }
+  60% {
+    opacity: 0.6;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.35);
+  }
+}
+
+@keyframes lamp-on {
+  0% {
+    opacity: 0;
+  }
+  35% {
+    opacity: 0.8;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+/* Sobre: o texto conduz, a foto acompanha. */
+.about {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-content: center;
+  align-items: center;
+  gap: clamp(2rem, 4vw, 4rem) var(--gutter);
+}
+
+.about h2,
+.about-story {
+  grid-column: 1 / -1;
+}
+
+.about img {
+  grid-area: 2 / 2;
+  width: 15rem;
+  max-width: 240px;
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 50%;
 }
 
 .about-statement {
-  max-width: 17em;
-  margin-block: clamp(1.75rem, 3.5vw, 3.5rem) auto;
-  font-size: clamp(1.75rem, 3.1vw, 3.4rem);
+  grid-area: 2 / 1;
+  max-width: 19em;
+  font-size: clamp(1.75rem, 3.3vw, 3.75rem);
   font-stretch: 75%;
   font-weight: 650;
-  line-height: 1.1;
+  line-height: 1.08;
 }
 
 .about-story {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1.25rem clamp(1.5rem, 2.5vw, 2.5rem);
-  margin-top: 3rem;
+  grid-template-columns: repeat(2, minmax(0, 30em));
+  gap: 1.25rem clamp(1.5rem, 4vw, 4rem);
 }
 
-.about img {
-  width: 100%;
-  height: 100%;
-  min-height: min(100svh, 60rem);
-  object-fit: cover;
-  object-position: 50% 30%;
+/* Experiência: compacta. As três têm letras parecidas, e o foco do trabalho atual vem do painel claro. */
+#experiencia {
+  padding-block: calc(var(--nav-h) + clamp(1.5rem, 3.5svh, 3rem)) clamp(2rem, 4svh, 4rem);
 }
 
-/* Experiência */
+#experiencia h2 {
+  font-size: clamp(2.25rem, 3.6vw, 4rem);
+}
+
 .jobs {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: clamp(4rem, 7vw, 7rem) var(--gutter);
-  margin-top: clamp(2.5rem, 5vw, 5rem);
+  gap: clamp(1.75rem, 2vw, 2.5rem) var(--gutter);
+  margin-top: clamp(1rem, 1.6vw, 2rem);
 }
 
 .job h3 {
-  font-size: clamp(2.25rem, 4vw, 4.25rem);
+  font-size: clamp(1.75rem, 2.3vw, 2.5rem);
+}
+
+.role {
+  font-weight: 700;
 }
 
 .job-meta {
-  margin-top: 1.1rem;
+  margin-top: 0.6rem;
+  line-height: 1.4;
 }
 
 .job-body {
   max-width: 38em;
-  margin-top: 1.5rem;
+  margin-top: 0.9rem;
+  line-height: 1.45;
 }
 
 .job-body li + li,
 .job-body p + ul {
-  margin-top: 0.8em;
+  margin-top: 0.5em;
+}
+
+.job-body strong {
+  color: var(--accent);
+  font-size: 1.08em;
+  font-weight: 750;
 }
 
 .job:first-child {
+  --bg: #eef4eb;
+  --fg: #14201a;
+  --accent: #84421f;
   grid-column: 1 / -1;
   display: grid;
-  grid-template-columns: 2.4fr 5fr 5fr;
-  column-gap: var(--gutter);
+  grid-template-columns: 5fr 6fr;
+  grid-template-rows: auto auto 1fr;
+  gap: 0 var(--gutter);
+  /* O texto do painel continua alinhado com o das outras experiências. */
+  margin-inline: calc(var(--gutter) * -0.5);
+  padding: clamp(1.5rem, 2.4vw, 2.5rem) calc(var(--gutter) * 0.5);
+  border-radius: 1.25rem;
+  background: var(--bg);
+  color: var(--fg);
 }
 
 .job:first-child h3 {
-  grid-column: 1 / -1;
-  margin-bottom: clamp(1.25rem, 2.6vw, 2.5rem);
-  font-size: clamp(2.75rem, 6.4vw, 7.25rem);
+  font-size: clamp(2.1rem, 3.1vw, 3.4rem);
 }
 
-.job:first-child .job-meta,
 .job:first-child .job-body {
+  grid-area: 1 / 2 / span 3;
+  align-self: center;
   margin-top: 0;
 }
 
 .job-highlight {
-  color: var(--green);
-  font-size: clamp(2rem, 3.6vw, 4rem);
-  font-stretch: 68%;
+  max-width: 15em;
+  margin-top: 1.1rem;
+  color: var(--accent);
+  font-size: clamp(1.5rem, 2.1vw, 2.4rem);
+  font-stretch: 72%;
   font-weight: 750;
-  line-height: 1;
+  line-height: 1.08;
   text-wrap: balance;
 }
 
+/* Competências: primeiro o campo escuro da lanterna, depois as frases. É mais alta que as outras seções. */
+main > .skills {
+  min-height: 118svh;
+  display: flex;
+  flex-direction: column;
+  padding-block: calc(var(--nav-h) + clamp(1.5rem, 5svh, 4rem)) clamp(2rem, 5svh, 4rem);
+  overflow: clip;
+}
+
+.skills::before {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 75% 90% at 50% -10%, rgb(255 217 138 / 0.24), transparent);
+  content: '';
+  opacity: 0;
+  transition: opacity 0.6s;
+  pointer-events: none;
+}
+
+.skills[data-lit]::before {
+  opacity: 1;
+}
+
+.skills > * {
+  position: relative;
+}
+
+/* A cor da Experiência, que se apaga conforme a rolagem. */
+.skills > .skills-dusk {
+  position: absolute;
+  inset: 0;
+  background: var(--bg);
+  pointer-events: none;
+}
+
+.skills > .sr-only {
+  position: absolute;
+}
+
+.skills-bar {
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 1rem clamp(1.5rem, 4vw, 4rem);
+}
+
+.skills-bar .button {
+  margin-left: auto;
+}
+
+.skills-hint {
+  display: block;
+  font-size: clamp(1.25rem, 1.8vw, 1.75rem);
+  font-stretch: 80%;
+  font-weight: 650;
+  line-height: 1.2;
+}
+
+.skills-count {
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+/* O movimento vertical do dedo continua rolando a página. */
+.field {
+  --x: 50%;
+  --y: 30%;
+  --r: clamp(7rem, 14vw, 13rem);
+  flex: 1;
+  margin-inline: calc(var(--gutter) * -1);
+  cursor: none;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.field-glow {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: calc(var(--r) * 2.6);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    rgb(255 226 160 / 0.42),
+    rgb(255 217 138 / 0.24) 45%,
+    rgb(255 217 138 / 0.07) 78%,
+    transparent
+  );
+  translate: -50% -50%;
+  pointer-events: none;
+}
+
+.field-words,
+.field-found {
+  position: absolute;
+  inset: 0;
+}
+
+.field-words {
+  mask-image: radial-gradient(circle var(--r) at var(--x) var(--y), #000 45%, transparent);
+}
+
+.hidden-word {
+  position: absolute;
+  left: var(--wx);
+  top: var(--wy);
+  font-size: clamp(1.75rem, 3.3vw, 4rem);
+  line-height: 1.2;
+  translate: -50% -50%;
+}
+
+.hidden-word[data-found] {
+  animation: word-found 0.9s;
+}
+
+@keyframes word-found {
+  from {
+    text-shadow: 0 0 0.9em #ffe9b0;
+  }
+}
+
+.word {
+  display: inline-block;
+  color: var(--accent);
+  font-stretch: 85%;
+  font-weight: 750;
+  white-space: nowrap;
+}
+
+/* As frases só existem depois das palavras: elas voam primeiro, e o texto surge em volta. */
+.phrases {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-content: start;
+  gap: clamp(2rem, 4vw, 4rem) var(--gutter);
+  margin-top: 2.5rem;
+}
+
+.phrase :is(h3, .phrase-text) {
+  animation: phrase-in 0.7s 0.55s backwards;
+}
+
+@keyframes phrase-in {
+  from {
+    color: transparent;
+  }
+}
+
+.phrase h3 {
+  margin-bottom: 0.6em;
+  font-size: 1.5rem;
+}
+
+.phrase-text {
+  max-width: 24em;
+  font-size: clamp(1.4rem, 2.1vw, 2.5rem);
+  font-stretch: 85%;
+  line-height: 1.35;
+}
+
+.word-group {
+  white-space: nowrap;
+}
+
+.spoken {
+  margin-top: clamp(1.5rem, 2.2vw, 3rem);
+}
+
+.spoken strong {
+  margin-right: 0.5em;
+}
+
+/* Com a luz acesa, os idiomas viram mais um grupo, logo abaixo das frases. */
+[data-lit] .spoken {
+  margin-top: clamp(2rem, 4vw, 4rem);
+  font-size: clamp(1.4rem, 2.1vw, 2.5rem);
+  font-stretch: 85%;
+  line-height: 1.35;
+}
+
+[data-lit] .spoken strong {
+  display: block;
+  margin-bottom: 0.4em;
+  font-family: 'Archivo Variable', 'Reserva condensada', sans-serif;
+  font-size: 1.5rem;
+  font-stretch: 62%;
+  font-weight: 800;
+  line-height: 0.95;
+}
+
 /* Formação */
+.education {
+  display: grid;
+  align-content: center;
+}
+
 .courses {
   display: grid;
   grid-template-columns: 5fr 2fr;
@@ -195,112 +684,471 @@ h3 {
   font-size: clamp(2.5rem, 4.9vw, 5.5rem);
 }
 
+.courses .role {
+  color: var(--accent);
+}
+
 .course-detail {
   max-width: 38em;
   margin-top: 1.25rem;
 }
 
-/* Contato: campo cobre. O e-mail é o próprio botão. */
+/* Contato: um aquário. As águas-vivas ficam atrás, os links boiam na frente e a água passa da borda de cima. */
+#contato {
+  --bg: #0b4a66;
+  --surface: #166a88;
+  --deep: #052c40;
+  --water-back: rgb(28 116 146 / 0.75);
+  --water-front: #166a88;
+  --ray: rgb(214 244 250 / 0.13);
+}
+
+[data-theme='escuro'] #contato {
+  --bg: #07293a;
+  --surface: #0b3a50;
+  --deep: #020f18;
+  --water-back: rgb(18 78 104 / 0.75);
+  --water-front: #0b3a50;
+  --ray: rgb(190 226 240 / 0.07);
+}
+
 .contact {
-  margin-top: clamp(5rem, 10vw, 9.5rem);
-  /* Garante que o menu marque Contato no fim da página, mesmo em telas altas. */
-  min-height: 65svh;
-  padding: clamp(3rem, 6vw, 6rem) var(--gutter) 8rem;
-  background: var(--copper);
-  color: var(--paper);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding-bottom: 7rem;
+  /* Só nos lados: em cima, a água sai do aquário. */
+  overflow-x: clip;
+}
+
+.contact > * {
+  position: relative;
 }
 
 .contact h2 {
-  font-size: clamp(4.4rem, 15.6vw, 19rem);
+  font-size: clamp(4.4rem, min(14vw, 26svh), 17rem);
 }
 
-.contact-body {
-  margin-top: clamp(2.5rem, 5vw, 5rem);
+.contact-text {
+  margin-top: clamp(1.75rem, 4svh, 4rem);
 }
 
-.copy-email {
-  display: inline-flex;
+.contact-email {
+  display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.75rem 1.75rem;
-  margin-top: 0.75rem;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: inherit;
-  font: inherit;
-  text-align: left;
-  cursor: pointer;
+  gap: 0.5rem 1.75rem;
 }
 
 .email {
-  font-size: clamp(1.9rem, 5.6vw, 6rem);
+  font-size: clamp(1.9rem, 5.2vw, 5.5rem);
   font-stretch: 68%;
   font-weight: 700;
   line-height: 1.1;
   text-decoration: underline;
   text-decoration-thickness: 0.05em;
   text-underline-offset: 0.16em;
+  user-select: text;
 }
 
-.copy-label {
-  padding: 0.6rem 1.5rem;
-  border-radius: 999px;
-  background: var(--paper);
-  color: var(--ink);
-  font-weight: 650;
-  transition:
-    background-color 0.2s,
-    color 0.2s;
-}
-
-.copy-email:hover .copy-label {
-  background: var(--ink);
-  color: var(--paper);
-}
-
-.copy-email:active .copy-label {
-  background: var(--green-deep);
-  color: var(--paper);
+.email:hover {
+  color: var(--accent);
 }
 
 .copy-status {
+  width: 100%;
   min-height: 1.55em;
-  margin-block: 0.75rem;
   font-weight: 650;
 }
 
 .contact-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.25rem 2rem;
+  gap: 0 clamp(0rem, 5vw, 6rem);
+  margin-left: -1.25rem;
 }
 
+/* Cada link é uma bolha. */
 .contact-links a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 2.75rem;
+  display: grid;
+  place-items: center;
+  width: clamp(6.5rem, 9.5vw, 10rem);
+  aspect-ratio: 1;
+  border: 2px solid rgb(241 248 250 / 0.55);
+  border-radius: 50%;
+  background-color: rgb(4 42 60 / 0.5);
+  background-image: radial-gradient(circle at 30% 20%, rgb(255 255 255 / 0.4), transparent 26%);
+  font-size: clamp(1rem, 1.25vw, 1.4rem);
+  font-weight: 650;
+  text-decoration: none;
+  transition:
+    background-color 0.2s,
+    color 0.2s;
 }
 
 .contact-links a:hover {
-  text-decoration-thickness: 3px;
+  background-color: var(--fg);
+  color: var(--bg);
 }
 
-.contact :focus-visible {
-  outline-color: #fff;
+.contact-links li:nth-child(2) {
+  margin-top: 2.5rem;
+}
+
+.contact-links li:nth-child(3) {
+  margin-top: 0.75rem;
+}
+
+/* A folga em volta faz o item parar antes de o ponteiro chegar nele. */
+.float {
+  display: inline-block;
+  margin-left: -1.25rem;
+  padding: 1.25rem;
+  animation: float 7s ease-in-out infinite;
+}
+
+.contact-links .float {
+  margin-left: 0;
+}
+
+.float:nth-child(2) {
+  animation-duration: 8.5s;
+  animation-delay: -3s;
+}
+
+.float:nth-child(3) {
+  animation-duration: 6.2s;
+  animation-delay: -5s;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translate(0, -5px) rotate(-0.4deg);
+  }
+  50% {
+    transform: translate(5px, 7px) rotate(0.5deg);
+  }
+}
+
+.contact > :is(.tank, .spill) {
+  position: absolute;
+  pointer-events: none;
+}
+
+.tank {
+  inset: 0;
+  overflow: hidden;
+  background: linear-gradient(var(--surface), var(--bg) 42%, var(--deep));
+}
+
+.tank-rays {
+  position: absolute;
+  inset: -10% -10% 25%;
+  background: repeating-linear-gradient(
+    104deg,
+    transparent 0 7%,
+    var(--ray) 9% 12%,
+    transparent 15% 19%,
+    var(--ray) 21% 22%,
+    transparent 25% 31%
+  );
+  mask-image: linear-gradient(#000, transparent 92%);
+  animation: rays 14s ease-in-out infinite alternate;
+}
+
+@keyframes rays {
+  to {
+    transform: translateX(6%);
+    opacity: 0.6;
+  }
+}
+
+.tank-scene {
+  position: absolute;
+  inset: 0;
+}
+
+.tank-scene canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.9s;
+}
+
+.tank-scene[data-scene] canvas {
+  opacity: 1;
+}
+
+.tank-scene[data-scene] .drawn-jelly {
+  display: none;
+}
+
+/* O vidro: reflexo nos lados e base mais grossa. */
+.tank-glass {
+  position: absolute;
+  inset: 0;
+  border: solid rgb(222 243 248 / 0.3);
+  border-width: 0 4px 10px;
+  background: linear-gradient(90deg, rgb(255 255 255 / 0.16), transparent 1.6%, transparent 98.4%, rgb(255 255 255 / 0.12));
+}
+
+.drawn-jelly {
+  position: absolute;
+  opacity: 0.6;
+  animation: drift var(--time) ease-in-out infinite alternate;
+}
+
+.drawn-bell {
+  fill: currentcolor;
+  fill-opacity: 0.35;
+  stroke: currentcolor;
+  stroke-width: 2;
+}
+
+.drawn-inner {
+  fill: currentcolor;
+  fill-opacity: 0.45;
+}
+
+.drawn-arms {
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-opacity: 0.6;
+}
+
+@keyframes drift {
+  to {
+    transform: translateY(-1.5rem) rotate(4deg);
+  }
+}
+
+.bubble {
+  position: absolute;
+  aspect-ratio: 1;
+  border: 1.5px solid rgb(241 248 250 / 0.5);
+  border-radius: 50%;
+  animation: rise var(--time) linear calc(var(--time) * var(--start) * -1) infinite;
+}
+
+@keyframes rise {
+  from {
+    transform: translate(0, 60svh);
+  }
+  50% {
+    transform: translate(12px, 0);
+  }
+  to {
+    transform: translate(-6px, -70svh);
+  }
+}
+
+/* A água que passa da borda: ondas acima do vidro, gotas que saltam e filetes que escorrem por fora. */
+.spill {
+  inset: 0 0 auto;
+  isolation: isolate;
+}
+
+/* A borda do vidro. A onda de trás passa por dentro dela, e a da frente, por cima. */
+.spill-rim {
+  position: absolute;
+  inset: -0.35rem 0 auto;
+  height: 0.7rem;
+  background: linear-gradient(#e3f4f8, #8fbccb 35%, #d6eef4 60%, #5f97ab);
+}
+
+[data-theme='escuro'] .spill-rim {
+  background: linear-gradient(#a9c9d3, #44707f 35%, #8fb4c0 60%, #2c5564);
+}
+
+.spill-wave {
+  position: absolute;
+  bottom: -0.6rem;
+  left: 0;
+  display: flex;
+  width: 200%;
+  height: clamp(1.75rem, 3.2vw, 3rem);
+  fill: var(--water-front);
+  transform-origin: 25% 100%;
+  animation: wave 13s linear infinite;
+}
+
+.spill-wave[data-layer='back'] {
+  bottom: 0;
+  z-index: -1;
+  height: clamp(2.4rem, 4.4vw, 4.2rem);
+  fill: var(--water-back);
+  animation: wave 19s linear infinite reverse;
+}
+
+.spill-wave svg {
+  flex: 1;
+  width: 50%;
+  height: 100%;
+}
+
+@keyframes wave {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.spill-drop {
+  position: absolute;
+  top: -1.4rem;
+  width: 0.6rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--water-front);
+  animation: leap var(--time) var(--delay) infinite;
+}
+
+.spill-drop:nth-child(odd) {
+  width: 0.4rem;
+}
+
+@keyframes leap {
+  0% {
+    transform: translate(0, 1rem) scale(0.4);
+    animation-timing-function: cubic-bezier(0.2, 0.7, 0.5, 1);
+  }
+  14% {
+    transform: translate(calc(var(--shift) * 0.55), var(--up)) scale(1);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.5);
+  }
+  30%,
+  100% {
+    transform: translate(var(--shift), 1.4rem) scale(0.7);
+  }
+}
+
+/* Os filetes nascem na borda: acima dela, ficam escondidos. */
+.spill-runs {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 18rem;
+  overflow: hidden;
+}
+
+/* Um filete: rastro fino e uma gota pesada na ponta. */
+.spill-run {
+  position: absolute;
+  top: 0;
+  transform-origin: top;
+  animation: run var(--time) var(--delay) cubic-bezier(0.45, 0, 0.7, 1) infinite;
+}
+
+.spill-run::before {
+  position: absolute;
+  inset: 0 32% 0.3rem;
+  border-radius: 999px;
+  background: linear-gradient(rgb(190 230 242 / 0.32), rgb(190 230 242 / 0.06) 70%, rgb(190 230 242 / 0.3));
+  content: '';
+}
+
+.spill-run::after {
+  position: absolute;
+  inset: auto 0 0;
+  aspect-ratio: 0.72;
+  border-radius: 50% 50% 50% 50% / 68% 68% 32% 32%;
+  background: radial-gradient(circle at 35% 62%, rgb(255 255 255 / 0.85) 0 10%, rgb(200 236 246 / 0.45) 34%, rgb(150 208 226 / 0.3));
+  content: '';
+}
+
+@keyframes run {
+  0% {
+    transform: translateY(-101%);
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  30% {
+    transform: translateY(-72%);
+  }
+  44% {
+    transform: translateY(-64%);
+  }
+  88% {
+    transform: translateY(12%);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(38%);
+    opacity: 0;
+  }
+}
+
+.contact:not([data-moving]) :is(.float, .tank-rays, .bubble, .drawn-jelly, .spill-wave, .spill-drop, .spill-run),
+.float:is(:hover, :focus-within) {
+  animation-play-state: paused;
+}
+
+/* Em tela larga, os links boiam soltos à direita do e-mail. */
+@media (min-width: 1100px) {
+  .contact {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-content: start;
+    column-gap: 2rem;
+  }
+
+  .contact h2 {
+    grid-column: 1 / -1;
+  }
+
+  .contact .contact-links {
+    grid-area: 2 / 2 / span 2;
+    gap: 0;
+    margin: 1.5rem 0 0;
+  }
+
+  .contact-links li:nth-child(2) {
+    margin-top: 7rem;
+  }
+
+  .contact-links li:nth-child(3) {
+    margin-top: 1.75rem;
+  }
+}
+
+@media (max-width: 599px) {
+  .contact-links .float {
+    padding: 0.5rem;
+  }
+
+  .contact .contact-links {
+    gap: 0;
+    margin-left: -0.5rem;
+  }
+
+  /* As três bolhas cabem na mesma linha. */
+  .contact-links a {
+    width: 24vw;
+    font-size: min(1rem, 4.2vw);
+  }
+}
+
+/* Sem largura para a frase ao lado de JARDIM, ela vai para baixo do nome. */
+@media (max-width: 1279px) {
+  .hero {
+    --size: min(31.5vw, 24svh);
+    gap: 2rem;
+  }
+
+  .hero h1,
+  .hero-text {
+    grid-area: auto;
+    max-width: none;
+  }
 }
 
 @media (max-width: 899px) {
-  .hero {
-    height: max(100svh, 40rem);
-  }
-
-  .hero h1 {
-    flex-direction: column;
-    font-size: 31vw;
-  }
-
-  .hero-text,
+  .lamp,
   .about,
   .about-story,
   .jobs,
@@ -309,41 +1157,42 @@ h3 {
     grid-template-columns: 1fr;
   }
 
-  .hero-text {
-    gap: 0.75rem;
-  }
-
-  /* A mesa fica maior que a tela e sai pela direita. */
-  .hero-desk {
-    perspective-origin: 0 0;
-  }
-
-  .hero-desk .desk {
-    width: 215vw;
-    transform-origin: 0 0;
-  }
-
-  .about-text {
-    padding-bottom: 3rem;
+  .about img,
+  .about-statement {
+    grid-area: auto;
   }
 
   .about img {
-    height: auto;
-    min-height: 0;
-    aspect-ratio: 1;
+    width: 10.5rem;
   }
 
-  .job-highlight {
-    margin-block: 1.5rem;
-  }
-}
-
-@media (min-width: 600px) and (max-width: 899px) {
-  .hero-desk .desk {
-    width: 130vw;
+  .lamp {
+    padding-top: calc(var(--nav-h) + 2.5rem);
   }
 
-  .about img {
-    aspect-ratio: 5 / 4;
+  /* Maior que a tela: sobra só parede vazia dos lados, e o plugue fica do tamanho do dedo. */
+  .lamp-scene {
+    width: 126%;
+    max-width: none;
+    margin: 1.5rem 0 0 -12%;
+  }
+
+  .skills-bar h2 {
+    width: 100%;
+  }
+
+  .hidden-word {
+    left: var(--nx);
+    top: var(--ny);
+    font-size: clamp(1.45rem, 4vw, 2.25rem);
+  }
+
+  .phrases {
+    grid-template-columns: 1fr;
+  }
+
+  .job:first-child .job-body {
+    grid-area: auto;
+    margin-top: 1.25rem;
   }
 }

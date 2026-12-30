@@ -3,7 +3,7 @@ export type Lang = 'pt' | 'en'
 
 export type SectionId = 'inicio' | 'sobre' | 'experiencia' | 'competencias' | 'formacao' | 'contato'
 
-export type ChannelId = 'linguagens' | 'frameworks' | 'testes' | 'ferramentas'
+export type GroupId = 'linguagens' | 'frameworks' | 'testes' | 'ferramentas'
 
 interface Job {
   company: string
@@ -13,6 +13,7 @@ interface Job {
   context?: string
   /** Resultado em destaque. Só existe quando há um número no CV. */
   highlight?: string
+  /** Palavras entre ** aparecem em destaque. */
   items: string[]
 }
 
@@ -38,20 +39,17 @@ export interface Content {
   hero: { lead: string; support: string; contact: string; downloadCv: string }
   about: { heading: string; paragraphs: string[]; photoAlt: string }
   experience: { heading: string; jobs: Job[] }
+  lamp: { label: string; hintOn: string; hintOff: string; unplug: string; plug: string; light: string; dark: string }
   skills: {
     heading: string
     hint: string
-    emptyDisplay: string
-    /** Visor com o som ligado e nenhum canal: explica o silêncio. */
-    emptyDisplaySound: string
-    sound: string
-    displayLabel: string
-    on: string
-    off: string
-    groups: Record<ChannelId, string>
+    count: (found: number, total: number) => string
+    lightOn: string
+    lightOff: string
+    /** Na frase, cada tecnologia fica entre **. */
+    groups: Record<GroupId, { name: string; phrase: string }>
     languagesLabel: string
     languages: string[]
-    mixerAlt: string
   }
   education: { heading: string; courses: Course[] }
   contact: {

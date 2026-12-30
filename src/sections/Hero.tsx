@@ -1,8 +1,6 @@
 import { useRef } from 'react'
 import { CV_URL, NAME } from '../content/shared'
 import { useLanguage } from '../i18n/context'
-import { Desk } from '../mixer/Desk'
-import { MixerStage } from '../mixer/MixerStage'
 import Magnet from '../vendor/reactbits/Magnet'
 import VariableProximity from '../vendor/reactbits/VariableProximity'
 
@@ -46,9 +44,6 @@ export function Hero() {
           </div>
         </div>
       </div>
-      <MixerStage place="hero" label={t.skills.mixerAlt}>
-        <Desk />
-      </MixerStage>
     </section>
   )
 }

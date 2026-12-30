@@ -5,13 +5,21 @@ import { useLanguage } from '../i18n/context'
 import { LanguageToggle } from './LanguageToggle'
 import { useActiveSection } from './useActiveSection'
 
-/** Cápsula flutuante. No celular, mostra só a seção atual e abre a lista ao toque. */
+/** Barra no topo, translúcida depois de rolar. No celular, mostra só a seção atual e abre a lista ao toque. */
 export function Nav() {
   const { t } = useLanguage()
   const active = useActiveSection()
   const [open, setOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
   const navRef = useRef<HTMLElement>(null)
   const toggleRef = useRef<HTMLButtonElement>(null)
+
+  useEffect(() => {
+    const update = () => setScrolled(scrollY > 8)
+    update()
+    addEventListener('scroll', update, { passive: true })
+    return () => removeEventListener('scroll', update)
+  }, [])
 
   useEffect(() => {
     if (!open) return
@@ -33,7 +41,7 @@ export function Nav() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <nav ref={navRef} className="nav" aria-label={t.nav.label} data-open={open || undefined}>
+      <nav ref={navRef} className="nav" aria-label={t.nav.label} data-open={open || undefined} data-scrolled={scrolled || undefined}>
         <img className="nav-logo" src="/logo.svg" alt="" width="32" height="36" />
         <button
           ref={toggleRef}
@@ -46,7 +54,7 @@ export function Nav() {
         >
           {t.nav.sections[active]}
           <svg viewBox="0 0 12 8" width="12" height="8" aria-hidden="true">
-            <path d="M1 6.5 6 1.5l5 5" fill="none" stroke="currentColor" strokeWidth="2" />
+            <path d="M1 1.5 6 6.5l5-5" fill="none" stroke="currentColor" strokeWidth="2" />
           </svg>
         </button>
         <ul id="nav-list">

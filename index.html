@@ -3,9 +3,17 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#F3F6F1" />
+    <meta name="theme-color" content="#14201A" />
     <meta name="description" content="Portfólio de Arthur Jardim: desenvolvimento web e automação de testes." />
     <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+    <script>
+      // Aplica o modo salvo antes da primeira pintura, para não haver clarão.
+      try {
+        document.documentElement.dataset.theme = localStorage.getItem('modo') === 'escuro' ? 'escuro' : 'claro'
+      } catch {
+        document.documentElement.dataset.theme = 'claro'
+      }
+    </script>
     <title>Arthur Jardim | Desenvolvimento web e testes</title>
   </head>
   <body>
