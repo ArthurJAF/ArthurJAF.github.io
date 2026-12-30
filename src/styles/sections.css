@@ -1,0 +1,350 @@
+/* Início: o nome, a frase e a mesa, cortada pela base da tela. */
+.hero {
+  display: flex;
+  flex-direction: column;
+  height: max(100svh, 42rem);
+  max-height: 72rem;
+  padding: clamp(0.75rem, 1.6vw, 1.5rem) var(--gutter) 0;
+  overflow: clip;
+}
+
+.hero h1 {
+  display: flex;
+  justify-content: space-between;
+  margin-inline: -0.02em;
+  font-size: 15.7vw;
+  line-height: 0.84;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.hero-text {
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  align-items: end;
+  gap: 1.5rem var(--gutter);
+  margin-top: clamp(1rem, 2vw, 2rem);
+}
+
+.hero-lead {
+  max-width: 13em;
+  font-size: clamp(2rem, 3.9vw, 4.25rem);
+  font-stretch: 75%;
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.hero-desk {
+  flex: 1;
+  margin-top: clamp(1.25rem, 2.5vw, 2.5rem);
+  perspective: 210vw;
+  perspective-origin: 50% 0;
+}
+
+.hero-desk .desk {
+  transform: rotateX(34deg);
+  transform-origin: 50% 0;
+}
+
+/* Curso menor e apoio longo: os faders em repouso ficam à vista, acima do menu. */
+.hero-desk .desk {
+  --travel: calc(17 * var(--u));
+}
+
+.hero-desk .strip {
+  padding-bottom: calc(18 * var(--u));
+}
+
+/* Seções sobre o papel */
+.section {
+  --space: clamp(5rem, 10vw, 9.5rem);
+  scroll-margin-top: calc(2.5rem - var(--space));
+  padding: var(--space) var(--gutter) 0;
+}
+
+h2 {
+  font-size: clamp(3.75rem, 9vw, 9rem);
+  line-height: 0.88;
+  letter-spacing: -0.02em;
+}
+
+h3 {
+  line-height: 0.95;
+  letter-spacing: -0.01em;
+}
+
+.role {
+  color: var(--copper);
+  font-weight: 650;
+}
+
+/* Sobre: campo verde, com a foto encostada na borda. */
+.about {
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  background: var(--green-deep);
+  color: var(--paper);
+}
+
+.about-text {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(3.5rem, 7vw, 7rem) var(--gutter) 7rem;
+}
+
+.about-statement {
+  max-width: 17em;
+  margin-block: clamp(1.75rem, 3.5vw, 3.5rem) auto;
+  font-size: clamp(1.75rem, 3.1vw, 3.4rem);
+  font-stretch: 75%;
+  font-weight: 650;
+  line-height: 1.1;
+}
+
+.about-story {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem clamp(1.5rem, 2.5vw, 2.5rem);
+  margin-top: 3rem;
+}
+
+.about img {
+  width: 100%;
+  height: 100%;
+  min-height: min(100svh, 60rem);
+  object-fit: cover;
+  object-position: 50% 30%;
+}
+
+/* Experiência */
+.jobs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(4rem, 7vw, 7rem) var(--gutter);
+  margin-top: clamp(2.5rem, 5vw, 5rem);
+}
+
+.job h3 {
+  font-size: clamp(2.25rem, 4vw, 4.25rem);
+}
+
+.job-meta {
+  margin-top: 1.1rem;
+}
+
+.job-body {
+  max-width: 38em;
+  margin-top: 1.5rem;
+}
+
+.job-body li + li,
+.job-body p + ul {
+  margin-top: 0.8em;
+}
+
+.job:first-child {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 2.4fr 5fr 5fr;
+  column-gap: var(--gutter);
+}
+
+.job:first-child h3 {
+  grid-column: 1 / -1;
+  margin-bottom: clamp(1.25rem, 2.6vw, 2.5rem);
+  font-size: clamp(2.75rem, 6.4vw, 7.25rem);
+}
+
+.job:first-child .job-meta,
+.job:first-child .job-body {
+  margin-top: 0;
+}
+
+.job-highlight {
+  color: var(--green);
+  font-size: clamp(2rem, 3.6vw, 4rem);
+  font-stretch: 68%;
+  font-weight: 750;
+  line-height: 1;
+  text-wrap: balance;
+}
+
+/* Formação */
+.courses {
+  display: grid;
+  grid-template-columns: 5fr 2fr;
+  gap: 3rem var(--gutter);
+  margin-top: clamp(2.5rem, 5vw, 5rem);
+}
+
+.course-period {
+  font-weight: 650;
+}
+
+.courses h3 {
+  margin-block: 0.12em 0.3em;
+  font-size: clamp(2.5rem, 4.9vw, 5.5rem);
+}
+
+.course-detail {
+  max-width: 38em;
+  margin-top: 1.25rem;
+}
+
+/* Contato: campo cobre. O e-mail é o próprio botão. */
+.contact {
+  margin-top: clamp(5rem, 10vw, 9.5rem);
+  /* Garante que o menu marque Contato no fim da página, mesmo em telas altas. */
+  min-height: 65svh;
+  padding: clamp(3rem, 6vw, 6rem) var(--gutter) 8rem;
+  background: var(--copper);
+  color: var(--paper);
+}
+
+.contact h2 {
+  font-size: clamp(4.4rem, 15.6vw, 19rem);
+}
+
+.contact-body {
+  margin-top: clamp(2.5rem, 5vw, 5rem);
+}
+
+.copy-email {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.75rem;
+  margin-top: 0.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.email {
+  font-size: clamp(1.9rem, 5.6vw, 6rem);
+  font-stretch: 68%;
+  font-weight: 700;
+  line-height: 1.1;
+  text-decoration: underline;
+  text-decoration-thickness: 0.05em;
+  text-underline-offset: 0.16em;
+}
+
+.copy-label {
+  padding: 0.6rem 1.5rem;
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--ink);
+  font-weight: 650;
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+
+.copy-email:hover .copy-label {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.copy-email:active .copy-label {
+  background: var(--green-deep);
+  color: var(--paper);
+}
+
+.copy-status {
+  min-height: 1.55em;
+  margin-block: 0.75rem;
+  font-weight: 650;
+}
+
+.contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 2rem;
+}
+
+.contact-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+}
+
+.contact-links a:hover {
+  text-decoration-thickness: 3px;
+}
+
+.contact :focus-visible {
+  outline-color: #fff;
+}
+
+@media (max-width: 899px) {
+  .hero {
+    height: max(100svh, 40rem);
+  }
+
+  .hero h1 {
+    flex-direction: column;
+    font-size: 31vw;
+  }
+
+  .hero-text,
+  .about,
+  .about-story,
+  .jobs,
+  .job:first-child,
+  .courses {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-text {
+    gap: 0.75rem;
+  }
+
+  /* A mesa fica maior que a tela e sai pela direita. */
+  .hero-desk {
+    perspective-origin: 0 0;
+  }
+
+  .hero-desk .desk {
+    width: 215vw;
+    transform-origin: 0 0;
+  }
+
+  .about-text {
+    padding-bottom: 3rem;
+  }
+
+  .about img {
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 1;
+  }
+
+  .job-highlight {
+    margin-block: 1.5rem;
+  }
+}
+
+@media (min-width: 600px) and (max-width: 899px) {
+  .hero-desk .desk {
+    width: 130vw;
+  }
+
+  .about img {
+    aspect-ratio: 5 / 4;
+  }
+}
