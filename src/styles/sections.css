@@ -106,6 +106,8 @@ h3 {
   letter-spacing: -0.02em;
   text-transform: uppercase;
   white-space: nowrap;
+  /* O nome reage ao mouse como desenho: seta normal, não o cursor de texto. */
+  cursor: default;
 }
 
 .hero-word:last-child {

@@ -1,12 +1,17 @@
 import { useRef } from 'react'
+import { useReducedMotion } from '../components/useReducedMotion'
 import { CV_URL, NAME } from '../content/shared'
 import { useLanguage } from '../i18n/context'
 import Magnet from '../vendor/reactbits/Magnet'
 import VariableProximity from '../vendor/reactbits/VariableProximity'
 
+const REST = "'wght' 860, 'wdth' 62"
+const NEAR = "'wght' 240, 'wdth' 62"
+
 export function Hero() {
   const { t } = useLanguage()
   const titleRef = useRef<HTMLHeadingElement>(null)
+  const reduced = useReducedMotion()
 
   return (
     <section id="inicio" className="hero">
@@ -16,8 +21,8 @@ export function Hero() {
             <VariableProximity
               label={word}
               containerRef={titleRef}
-              fromFontVariationSettings="'wght' 860, 'wdth' 62"
-              toFontVariationSettings="'wght' 240, 'wdth' 62"
+              fromFontVariationSettings={REST}
+              toFontVariationSettings={reduced ? REST : NEAR}
               radius={260}
               falloff="gaussian"
             />
@@ -29,13 +34,13 @@ export function Hero() {
         <div className="hero-side">
           <p>{t.hero.support}</p>
           <div className="actions">
-            <Magnet padding={50} magnetStrength={5}>
+            <Magnet padding={50} magnetStrength={5} disabled={reduced}>
               <a className="button" href="#contato">
                 {t.hero.contact}
               </a>
             </Magnet>
             {CV_URL && (
-              <Magnet padding={50} magnetStrength={5}>
+              <Magnet padding={50} magnetStrength={5} disabled={reduced}>
                 <a className="button button-quiet" href={CV_URL} download="CV Arthur Jardim.pdf">
                   {t.hero.downloadCv}
                 </a>

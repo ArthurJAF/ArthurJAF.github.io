@@ -55,6 +55,8 @@ export function createAquarium(host: HTMLElement, { onReady, onFail }: { onReady
     renderer.setSize(width, height, false)
     camera.aspect = width / height
     camera.updateProjectionMatrix()
+    // Mudar o tamanho apaga a tela. Sem isto, ela ficaria em branco até o próximo quadro.
+    if (ready) renderer.render(scene, camera)
   }
 
   let seconds = 0

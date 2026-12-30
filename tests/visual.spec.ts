@@ -51,3 +51,8 @@ test('a foto é redonda e não domina a seção', async ({ page }) => {
   await expect(photo).toHaveCSS('border-radius', '50%')
   expect((box.width * box.height) / (section.width * section.height)).toBeLessThan(0.25)
 })
+
+test('sobre o nome, o mouse continua sendo a seta normal', async ({ page }) => {
+  await open(page)
+  await expect(page.locator('.hero-word [data-word] > span').first()).toHaveCSS('cursor', 'default')
+})

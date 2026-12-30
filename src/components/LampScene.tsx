@@ -1,6 +1,7 @@
-import { animate, useMotionValue, useReducedMotion } from 'motion/react'
+import { animate, useMotionValue } from 'motion/react'
 import { useEffect, useRef, type PointerEvent } from 'react'
 import { setTheme, useTheme } from '../theme/theme'
+import { useReducedMotion } from './useReducedMotion'
 
 /** Medidas no sistema do desenho: 800 x 640, com o chão em y = 540. */
 const HOME = { x: 640, y: 372, turn: 0 }

@@ -1,5 +1,5 @@
-import { useReducedMotion } from 'motion/react'
 import { useEffect, useRef, type CSSProperties } from 'react'
+import { useReducedMotion } from '../components/useReducedMotion'
 
 /** Bolhas: posição na largura (%), tamanho (rem), duração (s) e altura de repouso (%). */
 const BUBBLES = [

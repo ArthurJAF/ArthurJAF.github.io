@@ -1,6 +1,7 @@
-import { motion, MotionConfig, useReducedMotion, useScroll, useTransform } from 'motion/react'
+import { motion, MotionConfig, useScroll, useTransform } from 'motion/react'
 import { useEffect, useRef, useState } from 'react'
 import { Flashlight } from '../components/Flashlight'
+import { useReducedMotion } from '../components/useReducedMotion'
 import { GROUP_IDS } from '../content/shared'
 import { useLanguage } from '../i18n/context'
 
@@ -26,7 +27,7 @@ export function Skills() {
   const dusk = useTransform(scrollYProgress, [0.1, 1], [1, 0])
 
   const words = GROUP_IDS.flatMap((id) => split(t.skills.groups[id].phrase).filter((_, index) => index % 2))
-  const lit = choice ?? Boolean(reduced)
+  const lit = choice ?? reduced
   const complete = !lit && words.every((word) => found.has(word))
 
   useEffect(() => {
